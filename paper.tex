@@ -1,0 +1,611 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Joint Algebraic Independence of Hecke--Mahler Values and Derivatives},
+ pdfauthor={Attention Mathematics Research Institute},pdfsubject={Research report AMI-012}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\title{Joint Algebraic Independence of\\Hecke--Mahler Values and Derivatives}
+\author{Attention Mathematics Research Institute\\\small Research report AMI-012}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an irrational \(0<\theta<1\), put \(F_\theta(z)=\sum_{n\ge1}\lfloor n\theta\rfloor z^n\). This report proves joint algebraic independence of all finite collections of derivative values at distinct nonzero algebraic points of the complex unit disk in several adjacent-denominator regimes. Unbounded continued-fraction partial quotients suffice if equal-modulus points do not have root-of-unity ratios. For unrestricted distinct complex points a noncritical subsequence suffices, in particular for every disjunctive continued fraction and almost every slope. At critical exponential growth we derive necessary restrictions from a fixed periodic ray and a reciprocal resultant. These give sufficient criteria that include exact analytic profiles, certain convergent corrections and fixed-field traces, and exact reciprocal profiles of the form \(Q=c(s)A^q+q\lambda(s)+c_-(s)A^{-q}\), \(s=q^{-1/d}\). The latter criterion does not restrict the phases of the evaluation points. For the golden-ratio Lucas sequence \(L_n\), there are actual irrational slopes with infinitely many adjacent convergent denominators \(q,Q=L_q-kq\), for each fixed integer \(k\ge0\). The general critical case, including general reciprocal-conjugate trace profiles, is not settled.
+\end{abstract}
+\tableofcontents
+
+
+
+\textbf{Keywords.} Hecke--Mahler series; continued fractions; algebraic independence; derivatives; Subspace Theorem; reciprocal resultants; Lucas numbers.
+
+\textbf{Research statement.} This is a research report of the Attention Mathematics Research Institute, an independent research project. AI systems participated in mathematical discovery, proof development, internal critical review, manuscript preparation, and finite verification. Zhang Xun is the project initiator and maintainer, not a mathematical author. The report has not undergone external peer review and is not a fully machine-formalized proof. Finite checks accompanying the report cover only the cases and identities specified in the verification guide. No historical priority is asserted.
+
+\section*{1. Main results}
+\addcontentsline{toc}{section}{1. Main results}
+
+Write \(D=z\,d/dz\); every logarithm is natural. A finite set of derivative values is \emph{jointly algebraically independent} if no nonzero polynomial with coefficients in \(\overline{\mathbb Q}\) vanishes there. The full family has this meaning for every finite subfamily. Euler and ordinary derivatives are interchangeable: at a nonzero algebraic \(\alpha\), the transformation from \((F^{(r)}(\alpha))_{0\le r\le m}\) to \((D^r F(\alpha))_{0\le r\le m}\) is triangular over \(\overline{\mathbb Q}\) with diagonal \(\alpha^r\).
+
+\textbf{Theorem 1 (unbounded partial quotients and no torsion ties).} If \(\theta\) has unbounded partial quotients and \(\alpha_1,\ldots,\alpha_s\) are pairwise distinct nonzero algebraic numbers in the complex unit disk, then all \(D^r F_\theta(\alpha_j)\), \(r\ge0\), are jointly algebraically independent provided no ratio of two distinct equal-modulus points is a root of unity. In particular, distinct moduli suffice.
+
+\textbf{Theorem 2 (noncritical adjacent denominators).} Suppose there is a subsequence of consecutive convergent denominators \(q,Q\) such that
+\begin{equation*}
+ \frac{Q}{q}\longrightarrow\infty,\qquad
+ \big|\log Q-q\log A\big|\longrightarrow\infty
+ \quad \text{for every positive real algebraic } A>1.
+ \tag{1}
+\end{equation*}
+The limits refer to the \textbf{same subsequence}. For any pairwise distinct nonzero algebraic \(\alpha_1,\ldots,\alpha_s\) in the complex unit disk, with no restriction on equality of moduli, all \(D^r F_\theta(\alpha_j)\), \(r\ge0\), are jointly algebraically independent. In particular, in addition to \(Q/q\to\infty\), either \((\log Q)/q\to0\) or \((\log Q)/q\to\infty\) suffices.
+
+\textbf{Corollary 3.} The conclusion of Theorem 2 holds for every continued-fraction-disjunctive \(\theta\), i.e. one whose expansion contains every finite word of positive digits. In particular it holds for every continued-fraction-normal \(\theta\) and for Lebesgue-almost-every \(\theta\in(0,1)\).
+
+All results below concern the zero-intercept, first-power floor series. Sections 2--6 establish the unrestricted noncritical regime and the unbounded-partial-quotient regime without torsion ties. Sections 7--10 develop the critical-scale reduction and distinguish independence criteria from necessary profiles under hypothetical dependence. Section 11 adds exact integer and fixed-field truncation. Section 12 treats the single reciprocal mode for unrestricted complex phases and constructs true Lucas denominator pairs. No main theorem relies on the conditional Farey baseline transfer of \S\,6.2.
+
+\section*{2. Signed approximants and the full error rays}
+\addcontentsline{toc}{section}{2. Signed approximants and the full error rays}
+
+Let \(a/q\), \(b/Q\) be consecutive convergents in chronological order. The determinant identity gives \(\gcd(q,Q)=1\). With a sign \(\sigma=\operatorname{sgn}(\theta-a/q)\) and some \(y\in(0,1)\), the complete quotient identity reads
+\begin{equation*}
+  |\theta-a/q|=\frac1{q(Q+yq)},\qquad aQ\equiv-\sigma\pmod q.
+  \tag{2}
+\end{equation*}
+Indeed, if the next partial quotient is \(k\), write the complete quotient as \(k+y\), and use \(Q=kq+q_{\mathrm{prev}}\). Define \(B_q(z)\) by rational floors at \(a/q\) when \(\sigma=1\), and by rational floors with one subtracted at every positive multiple of \(q\) when \(\sigma=-1\). Thus
+\begin{equation*}
+ B_q(z)=
+ \frac{\sum_{n=1}^q\lfloor na/q\rfloor z^n}{1-z^q}
+ +\frac{a z^{q+1}}{(1-z)(1-z^q)}
+ -\mathrm{1}_{\{\sigma=-1\}}\frac{z^q}{1-z^q}.
+ \tag{3}
+\end{equation*}
+The positive-side formula follows by summing period blocks, since \(\lfloor(n+q)a/q\rfloor=a+\lfloor na/q\rfloor\).
+
+Here is the exact coefficient identity that will be used:
+\begin{equation*}
+ F_\theta(z)-B_q(z)
+   =\sigma\sum_{b_0\ge1}\;\sum_{d\ge\lfloor b_0y\rfloor+1}
+       z^{\,b_0Q+dq},\qquad |z|<1.
+ \tag{4}
+\end{equation*}
+For the lower approximant, gaps from \(na/q\) to higher integers are \(b_0/q\) with positive integers \(b_0\equiv-na\bmod q\). For the upper approximant, gaps to lower integers are \(b_0/q\) with positive \(b_0\equiv na\bmod q\); at a multiple of \(q\), the zero gap has already been absorbed by the signed correction in (3). In either case a crossed gap satisfies \(b_0/q<n|\theta-a/q|\), with equality impossible. By (2), the residue condition is \(n\equiv b_0Q\bmod q\). Putting \(n=b_0Q+dq\) gives \(d>b_0y\), proving (4). The same coefficient formula follows by dividing the signed jump generating identity in \href{https://hexagonmath.org/pdf/2612.02722}{De Jesús, Lemma 5 and equation (5)} by \(1-z^q\); it is not a novelty claim.
+
+All coefficients of \(\sigma(F_\theta-B_q)\) are nonnegative, at most \(1+n|\theta-a/q|\). The first one is 1 at \(N=Q+q\). If \(Q>2q\), the next nonzero index is no earlier than \(N+q\). In fact the \(b_0=1\) progression starts at \(Q+q\) and the others start at or beyond \(2Q+q\). At any fixed nonzero \(\alpha\) in the disk and fixed \(r\ge0\), this gives
+\begin{equation*}
+ (D^rF_\theta-D^r B_q)(\alpha)
+     =\sigma N^r\alpha^N\big(1+O(|\alpha|^q)\big).
+ \tag{5}
+\end{equation*}
+To check the stated uniform relative error, divide the tail by \(N^r|\alpha|^N\) and bound it by a constant times \(\sum_{\ell\ge q}(1+\ell/N)^{r+1}|\alpha|^\ell\). This is \(O(|\alpha|^q)\), since \(N\ge q\) and after extracting the first \(q\) steps the remaining geometrical moments are bounded. Equation (4) and its Euler derivatives converge absolutely: the coefficient bound is polynomial in \(n\), and \(D^r\) merely adds the factor \(n^r\).
+
+For any fixed finite set of nonzero algebraic evaluation points and derivative orders, write \(V\) for the actual vector and \(V_q\) for the signed baseline vector. The latter lies in a fixed number field containing the evaluation points. Write \(h\) and \(H=e^h\) for the absolute logarithmic and multiplicative Weil heights. From (3), each entry of \(V_q\) has height \(O(q)\): evaluating each polynomial in \(z\) at a fixed algebraic point costs at most a constant times its degree plus the logarithm of its coefficient norm, and differentiation of fixed order only uses additional bounded powers of \(1-\alpha^q\) and polynomial factors in \(q\). The denominators are nonzero because \(|\alpha|<1\). This estimates heights at \textbf{all} places of the fixed field, not only the chosen complex modulus.
+
+If \(P(V)=0\) for a polynomial over \(\overline{\mathbb Q}\), enlarge the fixed field to include its coefficients. By (5) and boundedness of \(V_q\) in the chosen embedding,
+\begin{equation*}
+ |P(V_q)|\le O\big(Q^C\rho^Q\big),\qquad h(P(V_q))=O(q),
+ \tag{6}
+\end{equation*}
+for a fixed \(\rho<1\) and \(C\), whenever \(Q/q\to\infty\). The product formula bounds the ordinary complex modulus of a nonzero \(P(V_q)\) below by \(\exp(-O(q))\); the normalization exponent is a constant of the fixed field and embedding. Thus
+\begin{equation*}
+ P(V_q)=0
+ \quad\text{for all sufficiently late indices of the subsequence.}
+ \tag{7}
+\end{equation*}
+\section*{3. Distinct moduli}
+\addcontentsline{toc}{section}{3. Distinct moduli}
+
+Choose a nonzero relation \(P\) of minimum total degree. Each variable that occurs in \(P\) has a nonzero first partial derivative at \(V\): otherwise that derivative is a nonzero relation of smaller degree. In the Taylor expansion about the fixed vector \(V\), the linear term from the occurring variable at the largest modulus, and of highest Euler order at that point, dominates all other linear terms by (5). Indeed smaller radii give an exponential gap in \(N\); at the same point smaller orders give a negative power of \(N\). The quadratic and higher terms are \(O(N^C\rho_*^{2N})\), where \(\rho_*<1\) is the largest modulus of a point actually used by \(P\) (coordinates not used may be omitted). The leading complex scalar is nonzero and the common signed phase factor is immaterial. This contradicts \(P(V_q)-P(V)=0\) by (7). An unbounded sequence of partial quotients provides \(Q/q\to\infty\) along a subsequence, proving the distinct-modulus assertion in Theorem 1.
+
+\section*{4. Algebraic power sums with moving coefficients}
+\addcontentsline{toc}{section}{4. Algebraic power sums with moving coefficients}
+
+We use the following consequence of \href{https://arxiv.org/pdf/1511.08525}{Kulkarni--Mavraki--Nguyen, Propositions 2.2 and 2.3}. Suppose \(\gamma_1,\ldots,\gamma_u\) are nonzero algebraic numbers in a fixed number field, \(\gamma_i/\gamma_j\) is not a root of unity for \(i\ne j\), and \(c_i(Q)\ne0\) lie in that field with \(h(c_i(Q))=o(Q)\). Then for any fixed \(\epsilon>0\), the inequality
+\begin{equation*}
+ \left|\sum_{i=1}^u c_i(Q)\gamma_i^Q\right|
+ \le e^{-\epsilon Q}\max_i |c_i(Q)\gamma_i^Q|
+ \tag{8}
+\end{equation*}
+cannot hold on an unbounded sequence of positive integers \(Q\). Absolute values here are in a single fixed complex embedding. To check the application, take the finite set of places containing the archimedean places and all the nonunit places of all \(\gamma_i\). The \(\gamma_i^Q\) are \(S\)-units, with the logarithm of the projective height of \([\gamma_1^Q:\cdots:\gamma_u^Q:1]\) bounded by a constant times \(Q\). The product of the \(H(c_i(Q))\) has log \(o(Q)\). With a sufficiently small fixed exponent, (8) implies the normalized inequality in Proposition 2.3, which gives a fixed nontrivial linear dependence of the terms infinitely often. After discarding its zero coefficients and absorbing its fixed nonzero coefficients into the \(c_i\), Proposition 2.2 excludes the dependence. The needed sublinear height bound can be defined on this subsequence and extended to all integers. If \(u=1\), (8) is already impossible for a nonzero term. We do not apply either proposition to coefficients that are transcendental or outside a fixed field.
+
+\subsection*{4.1. Equal moduli without torsion ties}
+
+We prove the supplementary assertion in Theorem 1 without a bound on \(\log Q/q\). In a minimum-degree relation retain only occurring coordinates. Set \(\rho_*\) to the greatest modulus of an occurring point, and let \(I\) be the indices with that modulus. Taylor expand at the \textbf{algebraic} vector \(V_q\) and use (7). For \(j\in I\), keep the whole \(b_0=1\) ray of (4), including its infinite \(d\)-tail. If \(j\notin I\), its contribution is \(O(Q^C|\alpha_j|^Q)\); the second and later \(b_0\) rays at each top point and the Taylor remainder are \(O(Q^C\rho_*^{2Q})\). Thus for some \(\epsilon>0\),
+\[
+ \left|\sum_{j\in I}\alpha_j^Q C_j(q,Q)\right|
+ \le O(e^{-\epsilon Q}\rho_*^Q),\qquad
+ C_j(q,Q)=\sigma
+ \sum_r \partial_{j,r}P(V_q)
+             \sum_{d\ge1}(Q+dq)^r\alpha_j^{dq}.
+\]
+These coefficients belong to the fixed number field and have height \(O(q+\log Q)=o(Q)\): expand the \(r\)-th powers and sum each geometric power moment as a rational function of \(\alpha_j^q\) with denominator a fixed power of \(1-\alpha_j^q\). Let \(r_j\) be the highest occurring order at \(j\). Since all orders begin at \(d=1\), their leading comparison at one point uses \textbf{only powers of \(Q\)}, not a competition between \(Q^r\) and different \(q\)-scales. Indeed,
+\[
+ \frac{C_j(q,Q)}{\sigma (Q+q)^{r_j}\alpha_j^q}
+ \longrightarrow \partial_{j,r_j}P(V)\ne0.
+\]
+For the \(d\ge2\) terms the extra \(|\alpha_j|^q\) factor beats their bounded polynomial-in-\(d\) sum after extracting each order's factor \((Q+q)^r\). The smaller orders tend to zero after the displayed division. In particular \(\log |C_j(q,Q)|=o(Q)\); the right side of the previous inequality is exponentially small relative to the largest retained summand. The assumed absence of root-of-unity ratios among distinct equal-modulus points lets (8) give the contradiction. Replacing the full \(d\)-tail by its first term would not justify an exponentially small residual on scale \(Q\).
+
+\section*{5. Complex points at noncritical scales}
+\addcontentsline{toc}{section}{5. Complex points at noncritical scales}
+
+Fix a finite set of points and Euler orders and suppose a nonzero relation \(P\) of least total degree holds at \(V\). It is useful to include all lower orders at each point as additional coordinates, whether or not \(P\) uses them. The minimality argument applies in this fixed enlarged finite family. All following field enlargements are finite and fixed for this relation.
+
+\subsection*{5.1. Rays and exact inactive vectors}
+
+Put two evaluation points in the same class if some positive powers of them have a root-of-unity ratio. In each class, called a ray, choose a nonzero algebraic base \(\beta\) of modulus less than one and write every point as \(\alpha_i=\zeta_i\beta^{k_i}\), where \(k_i\) is a positive integer and \(\zeta_i\) is a root of unity. To construct this representation, fix a representative \(\alpha_*\), write the positive rational ratios of powers relative to \(\alpha_*\), clear their denominators, and take a single corresponding algebraic root of \(\alpha_*\); the remaining factors have finite multiplicative order. Positive powers of bases of different rays have no root-of-unity ratios. Let \(e\) be a common multiple of the orders of all \(\zeta_i\).
+
+At a fixed ray, exponent multiplier \(k\), Euler order \(r\), and residue \(s\bmod e\), let \(w_{\beta,k,s,r}\) be the constant vector with entry \(\zeta_i^s\) in the coordinates \((i,r)\) having \(\alpha_i=\zeta_i\beta^k\), and zero elsewhere. Distinct points give distinct \(\zeta_i\) within that block, so these vectors span each block, by the Vandermonde matrix (or the full Fourier matrix with absent twists omitted). All their entries are algebraic. For any such vector \(w\), or any fixed sum of them, minimal degree gives
+\begin{equation*}
+ (D_w P)(V)=0\quad\Longrightarrow\quad D_w P\equiv0.
+ \tag{9}
+\end{equation*}
+In that case \(P\) is invariant under translation in the direction \(w\) over \(\mathbb C\). Indeed the derivative of \(P(x+tw)\) vanishes identically as a polynomial in \(x,t\). Accordingly we may delete an entire exact error term whose constant vector has property (9), \textbf{before} Taylor expansion. The translations annihilating \(P\) form a closed linear subspace, so the same conclusion holds for the convergent sum of these deleted terms. Merely observing that a linear coefficient cancels does not on its own control the quadratic remainder on the retained scale; the polynomial identity in (9) provides that control.
+
+In (4) for the coordinate at \(\alpha_i=\zeta_i\beta^k\), set \(J=kb_0\), \(L=kd\), \(U=JQ+Lq\). For a given \((J,L,r)\) on one ray, add the vectors \(w_{\beta,k,s,r}\) over the multipliers \(k\) satisfying
+\begin{equation*}
+ k\mid J,\ L,\qquad L/k>\lfloor (J/k)y\rfloor,\qquad
+ s\equiv U/k\pmod e .
+ \tag{10}
+\end{equation*}
+Denote this sum by \(W(J,L,r)\). Its contribution to the error vector is
+\(\sigma U^r\beta^U W(J,L,r)\). This is an exact regrouping of an absolutely convergent sum. In particular different multipliers at the \textbf{same} \((J,L,r)\) must be combined: their linear functionals can cancel. Apply (9) to the combined vectors. Retain only \((J,L,r)\) with \(D_{W(J,L,r)}P(V)\ne0\). For them the directional derivative at \(V_q\) converges to a nonzero fixed number, and for discarded vectors it is identically zero.
+
+\subsection*{5.2. A bounded first layer exists}
+
+For a given ray with any active variable, choose an Euler order \(r\) in which some Fourier vector has \(D_{w_{\beta,k,s,r}}P(V)\ne0\). Such a vector exists by the spanning property. Choose the least such \(k\) at this order and one such residue \(s\). Put \(M=e\,\operatorname{lcm}_i k_i\) with the least common multiple taken over the ray. Since \(\gcd(q,Q)=1\), the integer linear form \(U=qL+QJ\) extends to a unimodular change of coordinates \((L,J)\mapsto(U,W_0)\); this follows by Bezout. Prescribe
+\begin{equation*}
+ (U,W_0)\equiv(ks,k)\pmod M.
+ \tag{11}
+\end{equation*}
+Choose \((L,J)\) in the prescribed inverse residue classes with \(1\le J\le M\) and \(J<L\le J+M\). The congruences guarantee \(k\mid J,L\) and \(U/k\equiv s\bmod e\). As \(L>J\) and \(0<y<1\), (10) holds for the chosen multiplier. Any other multiplier \(k'\) satisfying the divisibility conditions in (10) divides \(W_0\), hence divides \(k\) by (11) and \(k'\mid M\). If \(k'<k\), its directional derivative at \(V\) is zero by minimality of \(k\) among active slots at this order. If \(k'=k\), the residue is the chosen one. Thus the gradient of the combined vector at the selected pair is nonzero. This is the elementary unimodular isolation used by \href{https://hexagonmath.org/pdf/2612.02722}{De Jesús, Lemma 9}, here applied to Fourier vectors at complex points.
+
+There are finitely many rays and multipliers. After taking a subsequence, fix \(q,Q\bmod M\) for the finitely many ray moduli and fix \(\lfloor cy\rfloor\) for every integer \(c\) up to the largest of these moduli; each has finitely many possibilities. Consequently for each \(J\le M\) within a given ray the membership and twist patterns in (10) are fixed for all \(L\), and they are periodic in \(L\) with period \(M\) beyond a bounded initial range. The values \(D_{W(J,L,r)}P(V)\) are fixed complex numbers on these discrete patterns. Define \(J_\beta\) as the first \(J\) with a retained vector in that ray. It is fixed on this subsequence and at most \(M\), by the witness. Discard rays with no active variable. At least one ray survives since \(P\) is nonconstant and the Fourier vectors span. For each surviving \(J_\beta\) and order \(r\) with a retained vector, let \(L_r\) be the first \(L\) retained. It too is fixed. These operations use only finitely many floor stabilizations; there is no requirement to fix every \(\lfloor cy\rfloor\) as \(c\) grows unboundedly.
+
+\subsection*{5.3. Noncritical comparison within a ray}
+
+For this ray and \(J=J_\beta\), factor \(\beta^{JQ}\) out of the linear term in the Taylor formula at \(V_q\). After removing the common sign, its coefficient is
+\begin{equation*}
+ g_\beta(Q)=\sum_r\ \sum_{\substack{L\ge1\\ \text{retained at }(J,L,r)}}
+       (D_{W(J,L,r)}P)(V_q)\,(JQ+Lq)^r\,\beta^{Lq}.
+ \tag{12}
+\end{equation*}
+This is an algebraic number in the fixed field. To see the height bound, split \(L\) into the fixed initial terms and the eventual arithmetic progressions in (10). On any progression, the direction is a fixed algebraic vector, and summing powers of the progression index against a geometric progression gives a rational function of \(\beta^q\) with a fixed denominator power of \(1-\beta^{Mq}\). The finitely many exponents at the starts and the period \(M\) are fixed. The polynomial factors in \(Q,q\) have logarithmic height \(O(\log Q)\), and \(h(V_q)=O(q)\) coordinatewise. Thus
+\begin{equation*}
+ h(g_\beta(Q))=O(q+\log Q)=o(Q).
+ \tag{13}
+\end{equation*}
+This bound is for the closed geometric expression, not an appeal to the height of an infinite sum.
+
+For any fixed retained Euler order \(r\), its sum in (12) is asymptotic to
+\begin{equation*}
+ c_r (JQ)^r\,\beta^{L_r q},
+ \qquad c_r=(D_{W(J,L_r,r)}P)(V)\ne0 .
+ \tag{14}
+\end{equation*}
+Here \(L_r\) is fixed and \(q/Q\to0\). Every later \(L\) in the same order has at least one extra power of \(\beta^q\); the possible polynomial factor in \(L\) is harmless under geometric summation since \(q\le Q\) and the finitely many directional gradients stay bounded. For different orders \(r,r'\) the logarithm of the ratio of the main magnitudes, up to \(O(1)\), is
+\begin{equation*}
+ (r-r')\log Q-(L_r-L_{r'})q\log(1/|\beta|)
+     =(r-r')(\log Q-q\log A),\qquad
+ A=|\beta|^{-(L_r-L_{r'})/(r-r')}.
+ \tag{15}
+\end{equation*}
+The positive number \(A\) is algebraic (so is \(|\beta|=\sqrt{\beta\overline\beta}\), and the exponent is rational). For \(A\le1\) the absolute comparison diverges automatically; for \(A>1\) use (1). After one further subsequence, the signs of all these finite comparisons are fixed. The largest magnitude among the orders is then separated from all others by a factor tending to infinity; the possible complex phases cannot cancel it. Therefore every surviving \(g_\beta(Q)\) is nonzero eventually. Equations (13)--(15) are where the noncritical hypothesis is used. For a \textbf{specified relation}, only the finitely many \(A\) in its stabilized leading layers matter; this is not a necessary condition for independence.
+
+\subsection*{5.4. Taylor on the retained scale}
+
+Let \(c=\min_\beta J_\beta\log(1/|\beta|)>0\). Retain every ray attaining this minimum. The error vector after removal of the invariant directions in \S\,5.1 has norm at most \(\exp(-cQ+o(Q))\): for each ray \(J\ge J_\beta\); in absolute value \(|\beta|^{JQ+Lq}\) is geometric in both variables, and fixed powers of \(JQ+Lq\) cost only a polynomial in \(Q\) after summation. For the omitted terms with \(J>J_\beta\) there is a positive additional exponential rate in \(Q\); for rays not attaining \(c\), their first rates differ from \(c\) by a positive amount. This is a finite comparison, and all later \(J,L\) are summable even if some nominal exponents from different pairs coincide. Thus Taylor at the algebraic vector \(V_q\), using (7) and exact invariance in the deleted directions, yields for some fixed \(a>0\)
+\begin{equation*}
+ \left|\sum_{\beta:\ J_\beta\log(1/|\beta|)=c}
+             g_\beta(Q)(\beta^{J_\beta})^Q\right|
+       \le \exp(-(c+a)Q).
+ \tag{16}
+\end{equation*}
+In detail the quadratic and higher terms have bound \(\exp(-2cQ+o(Q))\); the linear omitted terms have bound \(\exp(-(c+a_0)Q+o(Q))\) for some \(a_0>0\); a fixed smaller \(a\) absorbs both. The fixed sign \(\sigma=\pm1\) at each particular approximation multiplies the entire linear term and does not affect (16).
+
+The bases \(\beta^{J_\beta}\) are in different rays, hence have no torsion ratios. Each nonzero \(g_\beta(Q)\) has modulus at least \(\exp(-o(Q))\) by (13) and the product formula. All retained bases have modulus \(e^{-c}\), so (16) is exponentially smaller than the maximal term. This is (8), a contradiction. Theorem 2 follows. Notice that the moving coefficients consist of algebraic gradients at \(V_q\), never the generally nonalgebraic fixed gradients at \(V\); the latter were used only to select the leading direction and to estimate it.
+
+\section*{6. Disjunctivity and two alternate routes}
+\addcontentsline{toc}{section}{6. Disjunctivity and two alternate routes}
+
+\textbf{Proof of Corollary 3.} In a disjunctive expansion, every positive digit \(K\) occurs arbitrarily late, for example by using an occurrence of an arbitrarily long block of copies of \(K\). Choose \(K\to\infty\) and at each choice take a late occurrence with preceding denominator \(q>\exp(K)\). Then \(Q=Kq+q_{\mathrm{prev}}\), so \(K\le Q/q<K+1\) and \((\log Q)/q\to0\). This is the slow case of Theorem 2. A continued-fraction-normal expansion is disjunctive, since each finite Gauss cylinder has positive measure. Ergodicity of the Gauss map with respect to its invariant density \(1/((1+x)\log 2)\) gives disjunctivity for almost every \(\theta\), by recurrence for the countable family of finite cylinders. That measure and Lebesgue measure are equivalent on \((0,1)\).
+
+\subsection*{6.1. A first-ray proof on a torsion-aligned slow subsequence}
+
+This is an alternative to \S\,5 for a narrower situation, and explains the distinction between the first jump and the full first ray. For a fixed finite set of points and Euler orders, let \(e\) contain the orders of the root-of-unity ratios between points of equal modulus. Suppose
+\begin{equation*}
+ Q/q\to\infty,\qquad \log Q=o(q),\qquad
+ (q,Q)\equiv(1,0)\pmod e.
+ \tag{17}
+\end{equation*}
+By (4) the whole error below \(2Q\) is in the progression \(Q+q+\ell q\), \(\ell\ge0\). At a point \(\alpha\) of modulus \(\rho\), its \(r\)-th Euler error, up to \(O(Q^C\rho^{2Q})\), is
+\begin{equation*}
+ \sigma \alpha^{Q+q}\sum_{\ell\ge0}(Q+q+\ell q)^r(\alpha^q)^\ell .
+ \tag{18}
+\end{equation*}
+The error bound holds because all other actual terms and all artificially retained terms of the first ray beyond the cutoff have polynomially bounded coefficients. Keep all of (18), since the second term is small in \(q\), not exponentially small in \(Q\).
+
+Use the minimum-degree relation and (7), now Taylor expanding at \(V_q\). First omit points below the largest active modulus, at an exponential cost in \(Q\). Group the remaining ones by root-of-unity ratio alone, choosing representatives \(\beta_i\). For \(\alpha=\zeta\beta_i\), (17) gives the twist \(\zeta^{\ell+1}\) at the indicated index. Within a group and each \(r\), form the sums of fixed directional gradients at \(V\) against these twists. The Vandermonde matrix of consecutive powers of the distinct \(\zeta\)'s ensures that at some index \(0\le\ell_0<e\) such a sum is nonzero. Take the first such \(\ell_0\) among all orders, and there take the largest nonzero order. Earlier \(\ell\)'s are either deleted by (9) applied to their Fourier vector at that order, or have exponentially small moving-gradient errors by (6); exact deletion suffices. At \(\ell_0\) the largest order dominates every smaller order, while all later shifts lose a factor at least \(|\beta_i|^q\), beating every fixed power of \(Q\) by (17). Hence each grouped coefficient after removal of \(\beta_i^Q\) is nonzero. Its height is \(O(q+\log Q)\) by geometric summation of (18). The errors \(O(Q^C\rho^{2Q})\), the Taylor remainder, and the smaller-modulus terms therefore produce (8) for the surviving \(\beta_i\), which have no root-of-unity ratios. This also proves independence on the aligned subsequence without the different-power grouping of \S\,5.
+
+For completeness such an aligned subsequence can be extracted from every disjunctive slope for each fixed \(e\). Modulo \(e\), a next digit \(a\) acts on the current denominator pair by the matrix \(\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)\). Two-digit blocks with one digit \(0\bmod e\) implement both elementary shears. Their group is transitive on primitive pairs: over each prime-power component one of the entries is a unit, and elementary row operations send the pair to \((1,0)\), using a swap with determinant 1 if needed; a unit rescaling of determinant 1 is a product of shears. The Chinese remainder theorem combines the components. Digits in all residue classes may be chosen positive, and inverse shears correspond to the negative parameter modulo \(e\), not to negative digits. For a specified digit \(K\), steer to the primitive pair \((1,-K)\bmod e\) and append \((K,1)\); at the first appended digit the resulting successor denominator is 0 modulo \(e\). As there are finitely many input states at an even boundary, construct a word by treating them one at a time: compute the image under the already constructed word and append a steering word and \((K,1)\) for the next input. Previous hits remain inside the word. Two copies separated by one digit handle either parity of an occurrence. Disjunctivity supplies arbitrarily late occurrences of this fixed word for each \(K\) (use arbitrarily long concatenations of that word). Choose \(K\to\infty\) and each hit with \(q>\exp(K)\). This proves (17), without asserting uniform frequencies of these hits for merely disjunctive slopes.
+
+\subsection*{6.2. Conditional rational-disk transfer from baseline steering}
+
+We include the transfer used in the separate arithmetic route to make the distinction from a \emph{finite state} theorem explicit. It is \textbf{not an input} to Theorems 1--2 or Corollary 3.
+
+Fix \(p=61\) and two centers \(z=2/11,3/11\). Assume the following baseline property for a slope: for every finite Hasse truncation and every precision \(p^n\), every specified pair of coefficient tuples at the two centers occurs at eligible lower convergents with unbounded denominators and arbitrarily large next digits, jointly along a sequence. Eligible means \(1-z^q\) is a unit at both points, equivalently \(30\nmid q\) and \(20\nmid q\). This baseline steering hypothesis is not proved here and is not required for any of the unconditional results of this report. On this assumption, the lower rational baselines alone give algebraic independence of the complex derivative values at any finite set of distinct rational \(y_i\in(0,1)\) in the two residue disks modulo \(61\). The same conclusion for these points already follows from Corollary 3 under disjunctivity; the purpose here is to state the transfer mechanism separately.
+
+For a disk centered at \(z\), put \(t=X/z-1\). The eligible rational baseline in (3) has integral Taylor coefficients \(H_k\) in \(t\), since its denominator is a unit throughout the disk. At \(y\) put \(t_0=y/z-1\in p\mathbb Z_p\). Its order-\(j\) Hasse coefficient in the ordinary \(X\) coordinate is
+\begin{equation*}
+ z^{-j}\sum_{k\ge j}\binom{k}{j}H_k t_0^{\,k-j}.
+ \tag{19}
+\end{equation*}
+This is the convergent Taylor substitution for the \textbf{rational baseline}; modulo \(p^n\), terms with \(k\ge j+n\) vanish. The formula involves no \(p\)-adic convergence of \(F_\theta\) at unit points.
+
+Take the prescribed orders at each \(y_i\) as an initial segment (extra coordinates may be discarded). The Hermite evaluation map from polynomials in \(t\) of degree below the total multiplicity in that disk to the indicated jets is invertible over \(\mathbb Q_p\): zero outputs force a total vanishing multiplicity at least the dimension. The matrix is integral and its inverse is integral after multiplication by some power \(p^C\). Thus across the two disks the image contains \(p^C\mathbb Z_p^d\) in the combined target space of dimension \(d\); it need not be the entire lattice. Let a hypothetical relation have rational coefficients, which entails no loss for algebraic coefficients by taking the product of conjugate relations in a finite normal extension, then clearing denominators. A nonzero polynomial does not vanish on the lattice \(p^C\mathbb Z_p^d\): apply the one-variable root bound successively. Pick a target with nonzero evaluation, then fix \(n\) above its valuation. Prescribe center jets of suitable integral interpolating polynomials using (19) up to the cutoff, so the arithmetic baseline relation at the \(y_i\) is nonzero modulo \(p^n\). The assumed recurrence gives these hits with \(Q/q\to\infty\). But the lower floor coefficients agree with the true series through \(k<Q\) by (2), the analytic errors in the real disks are at most \(Q^C\rho^Q\), and baseline heights are \(O(q)\) by (3). This contradicts (6)--(7). Hasse factorial conversion in characteristic zero is allowed at the end. This proof does not infer arbitrary simultaneous residues of the output at points in the \emph{same} disk, whose value coordinates must already agree modulo \(p\).
+
+\section*{7. Reduction at a critical scale}
+\addcontentsline{toc}{section}{7. Reduction at a critical scale}
+
+This section strengthens the conclusion of \S\,5 when dominance does not already contradict a relation. A sequence \(e_q\) is called \emph{superexponentially small in \(q\)} if for every \(K>0\), \(|e_q|=O(e^{-Kq})\). This is not the same condition as \(O(e^{-cQ})\) when \(Q\) is exponential in \(q\). Subsequent statements keep the two bounds distinct. Constants in a proof by contradiction may depend on the fixed putative relation and fixed evaluation family.
+
+\textbf{Lemma 4 (exact moving-coefficient deletion and a fixed periodic ray).} Assume \(Q/q\to\infty\) on a subsequence and there is an algebraic relation among finitely many jets. After further subsequence extraction there are a nonzero algebraic \(\beta\), \(0<|\beta|<1\), positive integers \(J,M\), a nonnegative integer \(L\), and fixed \(M\)-periodic complex coefficients \(c_r(\ell)\), \(0\le r\le R\), not all zero, for which
+\begin{equation*}
+ S(u,v,X)=\sum_{\ell>L}\sum_{r=0}^{R}
+   c_r(\ell)(Jv+\ell u)^r X^\ell,\qquad
+ F(u,v,X)=(1-X^M)^{R+1}S(u,v,X)
+ \tag{20}
+\end{equation*}
+is rational in \(X\) before clearing the denominator, with \(F\) a nonzero polynomial. At the actual arguments there is a constant \(c>0\) with
+\begin{equation*}
+ |S(q,Q,\beta^q)|+|F(q,Q,\beta^q)|=O(e^{-cQ}).
+ \tag{21}
+\end{equation*}
+The coefficients \(c_r(\ell)\) need not be algebraic.
+
+\textbf{Proof.} Repeat the finite Fourier regrouping and zero-direction deletion of \S\,5.1--5.2 for a minimum-degree relation. Pick the smallest exponential rate \(c_0=\min_\beta J_\beta\log(1/|\beta|)\) after stabilizing the congruences and cutoffs. Keep all rays at that rate, using their full \(\ell\)-tails on the minimal \(J=J_\beta\). Their exact linear coefficients with gradients at \(V_q\) have height \(O(q+\log Q)=o(Q)\) by (12)--(13), whether or not they are nonzero. The Taylor remainder and all other linear terms have a strictly larger rate on scale \(Q\) as in \S\,5.4; that estimate does not use (1). If a moving coefficient is nonzero infinitely often, pass to infinitely many indices with the same nonempty support among the minimal rays. At those indices each surviving scalar coefficient has size at least \(e^{-o(Q)}\). The powers \((\beta^{J_\beta})^Q\) have the same modulus \(e^{-c_0Q}\) and no root-of-unity ratios across rays. The algebraic moving-coefficient bound (8) is violated. \textbf{Thus the minimal moving coefficients are zero exactly, eventually}, not just small.
+
+Now fix one of the minimal rays, write \(U=JQ+\ell q\), and replace the algebraic gradients at \(V_q\) by their fixed values at \(V\). The entrywise bound (5) gives exponentially small differences in \(Q\). The aggregate absolute size of the remaining polynomial-geometric factors is at most polynomial in \(Q\) for fixed \(J\), by geometric summation. This proves (21). No application of (8) is made to these fixed, potentially transcendental gradient values.
+
+For a multiplier \(k\) occurring in (10), \(\ell/k\) is integral and its cutoff \(\ell/k>\lfloor (J/k)y\rfloor\) is equivalent to \(\ell>Jy\). Thus \(L=\lfloor Jy\rfloor\) is common to the entire ray, and the remaining divisibility and torsion phases are periodic in \(\ell\) after residue stabilization. Extend the resulting combined coefficients periodically to all integer \(\ell\), without the cutoff. The bounded-witness argument ensures some forward coefficient is nonzero. Choose \(R\) maximal with \(c_R\) not identically zero. Summing each progression and applying the differential operator \(Jv+uX\,d/dX\) at most \(R\) times proves the numerator claim. The coefficient of \(v^R\) is not identically zero: the highest \(v\)-degree in a supported order-\(R\) slot has coefficient \(J^R c_R(\ell)\), and a nonzero power series cannot vanish upon multiplication by \((1-X^M)^{R+1}\).
+
+\textbf{Lemma 5 (reverse ray and reciprocal resultant).} Let \(\ell_+\) and \(\ell_-\) be the least supported index \(>L\) and the greatest supported index \(\le L\), respectively, where supported means some \(c_r\) is nonzero. The polynomial \(F\) in (20) has exact lowest \(X\)-power \(\ell_+\), and top \(X\)-degree \(M(R+1)+\ell_-\), with top coefficient
+\begin{equation*}
+ (-1)^R\sum_r c_r(\ell_-)(Jv+\ell_-u)^r.
+ \tag{22}
+\end{equation*}
+Write \(G=X^{-\ell_+}F\) and \(D_X=\deg_X G\). If \(D_X>0\), the polynomial
+\begin{equation*}
+ \mathcal R(u,v,W)=
+ \operatorname{Res}_X\!\left(
+    G(u,v,X),\ X^{D_X}\overline G(u,v,W/X)
+ \right)
+ \tag{23}
+\end{equation*}
+is nonzero; here a bar conjugates fixed coefficients only. Its degree in \(W\) is \(D_X^2\), and its top coefficient is \(a_{D_X}^{D_X}\overline a_{D_X}^{\,D_X}\), where \(a_{D_X}\) is the coefficient in (22). If \(D_X=0\) take \(\mathcal R=G\) independent of \(W\). On (21),
+\begin{equation*}
+ |\mathcal R(q,Q,|\beta|^{2q})|
+       \le \exp(-c'Q+O(q+\log Q)) \qquad(c'>0).
+ \tag{24}
+\end{equation*}
+\textbf{Proof.} A progression with first index \(\ell_0>L\) has \(\ell_0-M\le L\) and gives \(X^{\ell_0}/(1-X^M)\). At infinity it equals \(-\sum_{j\ge1}X^{\ell_0-Mj}\). Applying the same Euler operators proves the exact reverse series \(-\sum_{\ell\le L}\sum_r c_r(\ell)(Jv+\ell u)^r X^\ell\) on \(|X|>1\). Its first term at infinity is (22) after the clearing factor; it does not vanish formally, by the highest power of \(v\). The lowest power at zero follows from the constant term \(1\) of the clearing factor and the same highest-order test. Consequently \(G\) has nonzero constant and leading coefficients over \(\mathbb C(u,v)\). An independent \(W\) cannot be a product of a root of \(G\) and a root of \(\overline G\), both algebraic over \(\mathbb C(u,v)\), so the two inputs have no common root over the field with \(W\) adjoined. The root product for a resultant also shows that the top \(W\)-power is obtained by taking the constant-in-\(X\) coefficient \(\overline a_{D_X}W^{D_X}\) in each of its \(D_X\) factors. This proves the leading coefficient identity as a polynomial, before any specialization. At \(X=\beta^q,\ W=|X|^2\) the reciprocal input is \(X^{D_X}\overline{G(q,Q,X)}\) because \(q,Q\) are real. Division by \(X^{\ell_+}\) loses only \(e^{O(q)}\). The Sylvester identity is a polynomial combination of the two input values; its evaluating coefficients have at most \(e^{O(q+\log Q)}\) growth. This proves (24), also in the scalar case.
+
+If \(Q/A^q\) stays in a compact subset of \((0,\infty)\), with \(A>1\), the only resonant rays have
+\begin{equation*}
+ |\beta|=A^{-b/a},\qquad a,b\in\mathbb Z_{>0},\quad \gcd(a,b)=1.
+ \tag{25}
+\end{equation*}
+Indeed in each active order \(r\) the first supported index \(\ell_r\) contributes a nonzero constant times \(Q^r\beta^{\ell_r q}\). All later terms in that order are smaller by an exponential in \(q\), even after summing the tail. If no two maximal rates \(r\log A-\ell_r\log(1/|\beta|)\) coincide, (21) is impossible. At a tie (25) follows, and in particular such an \(A\) is algebraic. Both conventions \(Y=A^{q/a}\), \(T=Y^{-1}\) will be used below; \(W=Y^{-2b}\) and \(z=X/T^b\) satisfy \(|z|=1\). The \emph{first edge} is the finite set of supported pairs \((r,\ell)\) minimizing \(b\ell-ar\). Different pairs on it have different \(\ell\) and different \(r\), increasing together. Clearing the geometric denominator changes no term on this edge: every nonconstant clearing monomial increases \(\ell\) while preserving its original inner shift and order \(r\). This observation is essential in using edge coefficients after clearing.
+
+\section*{8. Necessary critical behavior and separated exponential scales}
+\addcontentsline{toc}{section}{8. Necessary critical behavior and separated exponential scales}
+
+\textbf{Proposition 6 (distance to a finite set of leading ratios).} Fix a stabilized ray from Lemma 4 on which \(Q/A^q\) stays bounded above and bounded away from zero for some \(A>1\). Under a relation it is necessary that \(Q/A^q\) be within \(O(e^{-\delta q})\) of a finite positive set, for some \(\delta>0\) in this regime.
+
+\textbf{Proof.} The ray must satisfy (25). Let \(\ell_r\) be the first supported index of order \(r\); only these can occur on the first edge. After dividing the ray equation by the nonzero first monomial for the least order on the edge, all nonedge terms have rate separated by a positive multiple of \(q\), using that \(Q/A^q\) stays in the given annulus. Later terms in the same order lose at least one factor \(|\beta|^q\). Replacing each fixed \((JQ+\ell_r q)^r\) on the edge by \((JQ)^r\) has relative error \(O(q/Q)\), also exponentially small on scale \(q\). The separated edge powers have differences \((\Delta\ell,\Delta r)=(a m,b m)\). Therefore
+\[
+ H(Q^b\beta^{a q})=O(e^{-\delta_0 q})
+\]
+for a fixed nonzero polynomial \(H\), with coefficients given by the fixed gradients and powers of \(J\). The distinct orders give distinct powers in \(H\). A single edge term would already contradict (21). Otherwise, factoring \(H\) shows that its argument in a fixed annulus is exponentially close to a nonzero root (with the rate divided by at most its degree). The modulus of the argument is \((Q/A^q)^b\); taking a fixed \(b\)-th root on the compact annulus proves the assertion.
+
+\textbf{Theorem 7 (two separated scales).} Suppose actual adjacent denominators on a subsequence satisfy
+\begin{equation*}
+ Q=C A^q+E_q,\qquad C>0,\quad 1<B<A,\qquad
+ \log|E_q|=q\log B+o(q),\quad
+ \frac{\log B}{\log A}\notin\mathbb Q .
+ \tag{26}
+\end{equation*}
+Then all the jets at arbitrary distinct nonzero algebraic points of the open complex unit disk are jointly algebraically independent.
+
+\textbf{Proof.} Lemmas 4--5 apply under a relation. A nonresonant ray gives a contradiction directly; in a resonant ray use (25). The formal substitution \(u=q,\ W=Y^{-2b}\) injects \(\mathbb C[u,v,W]\) into the Laurent polynomial ring with independent variables \(q,Y,v\); then \(v=CY^a+E\) is an invertible shift of \(v\) to the independent variable \(E\). This sends \(\mathcal R\) to a nonzero finite Laurent expression \(\sum_{i,j}p_{ij}(q)Y^i E^j\). At \(Y=A^{q/a}, E=E_q\) its distinct exponent pairs have distinct rates \(i\log A/a+j\log B\). The largest rate with nonzero polynomial \(p_{ij}\) wins: its polynomial factor has fixed degree and nonzero leading term. Signs or subexponential variation of \(E_q\) do not affect this separation by an exponential factor. The absolute value is at least \(e^{-O(q)}\), contrary to (24). The same argument includes \(G\) scalar.
+
+This regime is realized by a genuine continued fraction: after a pair of consecutive denominators \(s<q\), choose the next digit \(\lfloor(3^q+2^q)/q\rfloor\), so \(Q=3^q+2^q+O(q)\) by the recurrence \(Q=a_{\rm next}q+s\). Repeating gives an infinite continued fraction, and \(\log 2/\log 3\) is irrational by unique factorization. This construction is not a claim that arbitrary prescribed integer pairs are successive denominators.
+
+\textbf{Proposition 8 (linear deviations track a Puiseux branch under dependence).} Suppose \(Q=CA^q+E\) with \(A>1,\ C>0,\ E=O(q)\) on a subsequence of actual adjacent denominators. Under a putative relation, after stabilization there is a fixed nonzero polynomial \(P(q,E)\) with \(|P(q,E)|=O(e^{-\delta q})\). In particular \(E/q\) approaches a finite set, at least at a fixed negative power of \(q\), and on a further subsequence is exponentially close to a fixed convergent real Puiseux germ \(\phi(q^{-1/d})\), \(d\ge1\).
+
+\textbf{Proof.} Use the same formal shift as in Theorem 7, now without using distinct exponential growth of \(E\). Select the coefficient \(P\) of the largest Laurent \(Y\)-power with nonzero polynomial coefficient in \(q,E\). After division by this power, every lower term at \(E=O(q)\) is \(O(q^C/Y)\). The upper bound (24), even after the division, is \(e^{-c'Q+O(q+\log Q)}\). This proves the claimed exponential smallness. If the total degree of \(P\) is \(m\), its highest homogeneous part evaluated at \((1,z)\) is a nonzero polynomial. From \(q^{-m}P(q,E)\) and bounded \(z=E/q\), its value is \(O(q^{-1})\). Factoring gives the power-distance conclusion (if the leading polynomial is constant or has no nearby real roots, the original relation is already impossible).
+
+For the sharper statement use the polynomial \(x^mP(1/x,z/x)\) in \(x,z\). Its relevant leading coefficient as a polynomial in \(z\) loses at most a fixed power of \(x=1/q\). Factoring at each \(x>0\) and using exponential smallness gives exponential proximity to one bounded complex root. The convergent one-variable Newton--Puiseux theorem gives finitely many bounded germs after ramification. A nonzero imaginary part of any such germ has a first nonzero power term on positive real \(x\), so a germ exponentially close to real \(z\) must be real there. A subsequence fixes that germ. Neither its polynomial nor its coefficients need be algebraic over \(\mathbb Q\).
+
+For fixed \(A,C\) and a putative relation, there are only finitely many possible stabilized residues, relevant cutoffs, and first-ray choices in Lemma 4. Thus in the \(E=O(q)\) setting, every infinite subsequence admits a further subsequence satisfying the necessary finite-limit condition for one of finitely many resulting polynomials. An example with a full interval of accumulation values for \(E/q\) can therefore exclude dependence: choose infinitely many indices bounded away from their union and apply the same argument. This logic does not assert any relation for a sequence that happens to meet the necessary condition.
+
+\section*{9. Analytic profiles at the critical scale}
+\addcontentsline{toc}{section}{9. Analytic profiles at the critical scale}
+
+We use a common analytic elimination step. After substituting \(X=T^b z,\ T=A^{-q/a}\), strip the least power of \(T\) in the cleared numerator. Polynomial evaluation under any of the profiles below costs at most \(e^{O(q)}\) for this normalization and for replacing a prescribed \(Q\) by its exact surrogate. In particular an absolute error in \(Q\) superexponentially small in \(q\) changes the resulting value by a superexponentially small quantity. This assertion uses the original fixed-degree polynomial (20): on the segment between actual and surrogate inputs all of \(|q|,|v|,|X|\), and the normalization factors are bounded by \(e^{O(q)}\).
+
+\textbf{Lemma 9 (analytic reciprocal elimination).} Suppose the normalized polynomial is \(f(h,w,z)\in\mathbb C\{h,w\}[z]\) with \(h=q^{-1/D}\) and \(w=e^{-\kappa_0 q+O(\log q)}\), \(D>0,\ \kappa_0>0\). The actual point has real positive \(h,w\) and \(|z|=1\). Write \(g(h,w,z)=z^{\deg_z f}\overline f(h,w,1/z)\). Assume \(f(0,0,z)\) is a nonzero polynomial and \(f(0,w,z),g(0,w,z)\) have no common nonzero root over an algebraic closure of the meromorphic \(w\)-germ field. Then \(f,g\) cannot both be superexponentially small in \(q\) at the actual arguments.
+
+\textbf{Proof.} The analytic local ring \(\mathbb C\{h,w\}\) is factorial (equivalently here one can apply Weierstrass preparation in a generic coordinate and Gauss's lemma over a one-variable convergent-series DVR). In its polynomial ring take a gcd \(H\) of \(f,g\). Its reduction at \(h=0\) is nonzero since neither input reduces to zero. Over the meromorphic \(w\)-field this gcd reduction can only be a monomial in \(z\); in \(\mathbb C\{w\}[z]\) it is \(B(w)z^j\) for an analytic \(B\). Since it divides \(f(0,w,z)\) and \(f(0,0,z)\not\equiv0\), \(B(0)\ne0\). Hence \(H\) is bounded away from zero at small \(h,w\) uniformly for \(|z|=1\). Divide by \(H\), not by a guessed gcd of the specialized resultant. The coprime quotients have a nonzero analytic resultant \(R(h,w)\); if one input is scalar, its nonzero analytic coefficient gives the same argument directly. Let \(w^j r_j(h)\) be its first term with \(r_j\not\equiv0\). On a smaller fixed bidisc the tail is \(O(|w|^{j+1})\), and \(r_j(h)\) is bounded above and below in magnitude by constant multiples of a fixed power of \(h\). Thus \(|R(h,w)|\ge e^{-Kq}\) on the trajectory. On the other hand the B\'{e}zout coefficients from the Sylvester identity are bounded on this smaller bidisc and the unit circle. Superexponential smallness of the quotient input values is incompatible with the lower bound.
+
+If the first edge is a single term, its normalized value tends in modulus to a nonzero number as \(h,w\to0\) uniformly for unit phases, and Lemma 9 is not needed. For a multi-term edge, a useful sufficient test is that \(f(0,w,z)\) is a polynomial in \(w,z\) and its highest \(z\)-coefficient has strict highest \(w\)-degree. Dividing by that coefficient produces a monic polynomial tending coefficientwise to a pure power of \(z\) as real \(w\to+\infty\). All its roots then tend to zero. The nonzero roots of the reciprocal conjugate go to infinity; degree padding can add only zero roots. Thus over \(\mathbb C(w)[z]\) the only common factors can be powers of \(z\) (otherwise a fixed factor specializes away from finitely many exceptional real \(w\)); the same coprimality away from \(z=0\) holds over the meromorphic germ field by the polynomial B\'{e}zout identity. This use of large \(w\) concerns only the specialized polynomial, not analytic evaluation outside the defining bidisc.
+
+\textbf{Theorem 10 (exact analytic additive deviation).} Let actual adjacent denominators satisfy along a subsequence
+\begin{equation*}
+ Q=CA^q+q\phi(q^{-1/d})+\eta_q,\qquad
+ A>1,\quad C>0,\quad d\in\mathbb Z_{>0},
+ \tag{27}
+\end{equation*}
+where \(\phi\) is a convergent real power-series germ and the absolute error \(\eta_q\) is zero or superexponentially small in \(q\). With no sign restriction on \(\phi(0)\), all jets at distinct nonzero complex algebraic points in the disk are independent.
+
+\textbf{Proof.} Under a relation consider a resonant ray and its first edge and put \(s=q^{-1/d}\), \(\lambda=\phi(0)\), \(T=A^{-q/a}\), \(w=q^{1/a}T\), \(h=q^{-1/(ad)}\), so \(T=h^d w\), \(qT^a=w^a\). An unshifted term of the cleared numerator, after its factor \(T^{b\ell-ar}\), has bracket \([JC+(J\phi(h^a)+\ell)w^a]^r z^\ell\). The shift terms from clearing are strictly above the edge and have a positive \(h\)-factor after stripping the minimum \(T\)-power. Thus \(f(0,w,z)\) is the first-edge polynomial with coefficients
+\begin{equation*}
+ c_r(\ell)[JC+(J\lambda+\ell)w^a]^r.
+ \tag{28}
+\end{equation*}
+If \(J\lambda+\ell_{\max}\ne0\), the strict highest-degree test just established applies: the largest \(\ell\) on the edge also has largest \(r\), and its bracket has degree \(a\). The one-term branch was handled directly. It remains to treat \(J\lambda=-\ell_{\max}\).
+
+For that exceptional limit, use (22) and \(\ell_-\le L<\ell_{\max}\). At \(v=q\phi(s)\), the leading coefficient \(a_{D_X}\) has a nonzero highest-order leading term: if \(r_-\) is the highest supported order at \(\ell_-\), the coefficient of \(q^{r_-}\) tends to \((-1)^R c_{r_-}(\ell_-)(\ell_- -\ell_{\max})^{r_-}\ne0\). In (23) substitute formally \(q=s^{-d}\), \(v=CY^a+s^{-d}\phi(s)\), \(W=Y^{-2b}\). The \(W^{D_X^2}\) coefficient evaluated at the \(Y\)-constant term of \(v\) is the unique contributor to \(Y^{-2bD_X^2}\), because every \(v\)-term has nonnegative \(Y\)-powers, and (22) makes that coefficient nonzero. If \(D_X=0\), the same coefficient test at \(Y^0\) works for the scalar \(G\). The Laurent expression is therefore nonzero. It is the \textbf{largest surviving} Laurent exponent that dominates when \(Y=A^{q/a}\) grows; its meromorphic coefficient loses at worst a power of \(s\). This yields a lower bound \(e^{-O(q)}\) inconsistent with (24), including the permitted perturbation by the polynomial estimate at the start of this section.
+
+\textbf{Theorem 11 (convergent correction regimes).} Assume actual adjacent denominators have \(Q=CA^q+qE(s,q)+\eta_q\) with \(A>1,\ C>0,\ s=q^{-1/d}\) and the same permitted error as in (27). Each of the following suffices for independence at arbitrary distinct nonzero complex algebraic points in the disk.
+
+\begin{enumerate}
+\item A finite expansion \(E(s,q)=\phi_0(s)+\sum_i\phi_i(s)q^{\mu_i}A^{-\rho_i q}\), where the germs are real convergent, the positive \(\rho_i\) are distinct rationals, and \(\mu_i\) are rational. Omit zero germs and absorb the finite order of vanishing of each nonzero \(\phi_i\), \(i>0\), into \(\mu_i\) so that \(\phi_i(0)\ne0\). It suffices that either \(\phi_0(0)\ge0\), or at least one effective \(\mu_i\ge \rho_i\).
+\item A jointly convergent analytic profile \(E(s,q)=\Phi(s,A^{-\rho q})\), where \(\rho>0\) is rational and \(\Phi(0,0)\ge0\).
+
+\end{enumerate}
+\textbf{Proof.} Consider a resonant ray and its edge. In case 1 choose
+\begin{equation*}
+ \kappa=\max\!\left(\frac1a,\
+       \max_i\frac{1+\mu_i}{a(1+\rho_i)}\right),\qquad
+ h=q^{-1/D},\quad w=(q^\kappa T)^{1/N}.
+ \tag{29}
+\end{equation*}
+Choose positive integers \(D,N\) so all exponents in this calculation are integral, including \(D/d\). Since \(T=h^{D\kappa} w^N\), the unshifted bracket at a fixed \(r,\ell\) is
+\[
+ JC+(J\phi_0(s)+\ell)qT^a
+       +J\sum_i \phi_i(s)q^{1+\mu_i}T^{a(1+\rho_i)}.
+\]
+All its exponents of \(h,w\) are nonnegative. A positive excess over the minimal \(T\)-degree also has positive \(h\)-degree. At \(h=0\) only the first edge and the terms achieving equality in (29) survive. If no correction attains the maximum, \(\kappa=1/a\) and the edge has the form (28) with \(w^a\) replaced by \(w^{Na}\). At \(\phi_0(0)\ge0\), \(J\phi_0(0)+\ell>0\) for every forward \(\ell\). If a correction attains the maximum, the largest saturated \(\rho_i\) contributes a common nonzero top bracket coefficient at degree \(Na(1+\rho_i)>Na\). It cannot cancel with the distinct other degrees. Some correction saturates whenever one effective \(\mu_i\ge\rho_i\). Thus the top-\(z\) coefficient has strict highest \(w\)-degree in the multi-term edge in both cases, without needing a sign assumption in the saturated case. Apply Lemma 9.
+
+In case 2 take \(\kappa=1/a\), \(T=h^{D/a}w^N\), so \(qT^a=w^{Na}\) and \(A^{-\rho q}=h^{D\rho}w^{Na\rho}\) after clearing exponents. The normalized polynomial is analytic in \(h,w\); its first edge at \(h=0\) again has the form (28) with \(w^{Na}\) and \(\lambda=\Phi(0,0)\). Apply the same polynomial root test and Lemma 9. Joint convergence is needed for the bidisc remainder estimate. Arbitrary infinitely many formal corrections are not included.
+
+The finite-layer proof works ray by ray without nonnegativity if every needed unsaturated edge has \(J\phi_0(0)+\ell_{\max}\ne0\). At an unsaturated negative exceptional edge, the lowest-\(Y\) shortcut of Theorem 10 cannot be used unrestrictedly: the corrections may introduce negative \(Y\)-powers. For example a sufficient \textbf{ray-level} degree guard is \(D_X(R-r_-)a\rho_{\max}<b\) with \(D_X>0\), \(r_-=\deg_v a_{D_X}\) as in (22), and \(\rho_{\max}\) from the last nonzero finite correction. Indeed each lower \(W\)-coefficient in (23) has \(v\)-degree at most \(2D_XR\) from the Sylvester matrix, while the top coefficient has \(v\)-degree \(2D_Xr_-\). The least \(Y\)-power of \(v\) is uniquely \(-a\rho_{\max}\), with a nonzero meromorphic coefficient. The displayed strict inequality preserves uniqueness of the lowest exponent from the top \(W\)-term, proving nonvanishing by the same Laurent argument. For scalar \(G\) its largest \(v\)-degree alone suffices since \(v\sim CY^a\) formally for large \(Y\). This guard is conditional on the ray; it is not a blanket negative-limit theorem.
+
+\subsection*{9.1. The first nonzero displacement from a tracked branch}
+
+\textbf{Proposition 12 (necessary rate quantization and a nonexact criterion).} In the setting of Proposition 8 let \(E_0=q\phi(q^{-1/d})\) be a tracked branch under a putative relation and write \(\Delta=E-E_0\). On a stabilized further subsequence, \(\Delta\) is eventually nonzero and \(|\Delta|\ge e^{-Kq}\) for some \(K\). Its logarithmic rate \((\log|\Delta|)/q\) is within \(O(\log q/q)\) of a finite set of negative rational multiples of \(\log A\), depending on the relation. In particular, if an actual sequence has \(E/q=\psi(q^{-1/d})+\eta_q\) for a prescribed real convergent germ, with \(0<|\eta_q|\) and \(\log|\eta_q|/q\to-\sigma\), \(0<\sigma<\infty\), \(\sigma/\log A\) irrational, the jets are independent.
+
+\textbf{Proof.} In the proof of Theorem 10 for a fixed ray, the exact surrogate \(v=CA^q+E_0\) yields a bound \(e^{-O(q)}\) from below on at least one of the relevant polynomial input values: use the quotient B\'{e}zout identity with the uniform safe gcd bound in the nonexceptional case, or the directly nonzero scalar resultant in the exceptional case. Going from \(E_0\) to \(E\) costs at most \(e^{O(q)}|\Delta|\) in the inputs and the chosen normalizations. Since both inputs are \(e^{-cQ+O(q)}\) at \(E\), this supplies the lower bound and rules out infinitely many exact hits. Do not infer that the original scalar resultant is nonzero at the nonexceptional surrogate: its proof may instead use the quotient resultant.
+
+Use the formally nonzero polynomial \(\mathcal R\) of Lemma 5. Substitute \(q=s^{-d},\ W=Y^{-2b}\) with \(s,Y\) independent and \(v=CY^a+s^{-d}\phi(s)+\Delta\). The substitutions are injective for the same reason as in Theorem 7, now over meromorphic \(s\)-germs. Factor out the smallest formal power of \(\Delta\), whose division costs \(e^{O(q)}\) by the lower bound. The remaining expression \(\sum_j C_j(Y,s)\Delta^j\) has \(C_0\ne0\) as a Laurent polynomial and is still exponentially small in \(Q\). Each nonzero \(C_j\) has leading asymptotic \(c_jY^{i_j}s^{\nu_j}\) with \(c_j\ne0\) on the actual scales. The constant term has size at least \(e^{-O(q)}\), so a largest summand must have a second comparable one; otherwise the triangle inequality contradicts the exponential cancellation. For some distinct \(j,k\) this says
+\[
+ (j-k)\log|\Delta|+(i_j-i_k)\log Y
+              +(\nu_j-\nu_k)\log s=O(1).
+\]
+Here \(i_j,\nu_j\) are integers and the possible pairs are finite. This proves quantization; only negative rates are compatible with exponential tracking. If desired, after fixing a comparable pair one obtains rational \(\gamma,\nu\) with \(\Delta=Y^\gamma s^\nu Z_q\), \(0<c\le |Z_q|\le C'\). Discard terms of smaller \(Y\)-rate and then larger \(s\)-order. The normalized edge is a fixed nonzero polynomial in real \(Z_q\), since the exponents \(j\) are distinct. Its nonzero roots give a further finite leading-constant set up to a positive power error in \(s\). Neither restriction asserts existence of a dependent sequence.
+
+For the stated criterion a tracked branch under a relation and \(\psi\) both follow \(E/q\) with exponential precision. After common ramification, two different convergent germs have a first nonzero power difference, so they must be the same germ. Then \(\log|\Delta|/q\to-\sigma\), contradicting rate quantization.
+
+\section*{10. What a general critical dependence would require}
+\addcontentsline{toc}{section}{10. What a general critical dependence would require}
+
+\textbf{Proposition 13 (a necessary algebraic analytic trajectory).} If a relation exists for a slope with \(Q/q\to\infty\) along a subsequence of adjacent denominators, then after a further subsequence there are real algebraic \(A>1\), real \(C>0\), integer \(d\ge1\), rational \(K\ge0,\ \rho>0\), and a real convergent two-variable germ \(\Psi\), algebraic over \(\mathbb C(s,u)\) and satisfying \(\Psi(0,0)=C\), such that
+\begin{equation*}
+ Z=\frac{Q}{A^q}
+   =\Psi(q^{-1/d},q^K A^{-\rho q})+O(e^{-cQ})\qquad(c>0).
+ \tag{30}
+\end{equation*}
+The coefficients of \(\Psi\) need not be algebraic numbers. This is a statement about further subsequences under a relation, not a sufficient condition for dependence.
+
+\textbf{Proof.} In the fixed ray from Lemma 4, the order-\(r\) first term with nonzero coefficient has magnitude asymptotic to a fixed nonzero constant times \(Q^r|\beta|^{\ell_r q}\). The largest is at least \(e^{-O(q)}\); the tail within each order is negligible relative to its first term. The bound (21) forces at least two first terms of different orders comparable. A further subsequence fixes such a pair and satisfies \(Q/A^q\to C>0\) with \(A\) as in (25). Use \(\mathcal R\) from Lemma 5: the substitution \(q=x^{-1}, v=t^{-a}Z, W=t^{2b}\) is injective in the Laurent ring with \(x,t,Z\) independent (the powers of \(x,Z\) first recover the exponents of \(q,v\); then the power of \(t\) recovers that of \(W\)). Clearing Laurent denominators gives a nonzero \(P(x,t,Z)\) with exponentially small value in \(Q\) at \(x=q^{-1}, t=A^{-q/a}\). If the \(Z\)-degree is zero, the first nonzero coefficient in the \(t\)-expansion gives \(e^{-O(q)}\) as a lower bound, a contradiction.
+
+Take the square-free part in \(Z\) over \(\mathbb C(x,t)\); clear its denominators and retain a finite list of nonzero exceptional polynomials including leading coefficients and its discriminant. For every polynomial in the list, choose a simultaneous sufficiently large integer shear \(t=x^m y\) so that it becomes a monomial in \(x,y\) times an analytic unit. Indeed first compare the least \(t\)-exponent, then the least \(x\)-exponent at that level; the shear makes that term minimal in both coordinates after factoring. Thus on a small punctured bidisc all retained denominators and leading coefficients stay nonzero. After multiplying the unknown by the leading coefficient \(L\), the square-free polynomial becomes monic analytic; its discriminant is \(L^{(D_Z-1)(D_Z-2)}\) times its original discriminant when the square-free degree \(D_Z\ge2\) (degree one is immediate). Hence its discriminant is again a monomial times a unit. The usual convergent quasi-ordinary factorization gives analytic roots after simultaneous coordinate ramification, as in the \href{https://arxiv.org/abs/1103.2559}{Abhyankar--Jung theorem}. Directly here, the finite covering of a punctured bidisc by the distinct roots has two commuting finite monodromies; coordinate powers of common degree \(d\) kill both. The resulting single-valued holomorphic roots are bounded by the monic Cauchy bound. Boundedness eliminates negative Laurent exponents and extends the branches across the axes. Dividing back by \(L\), the branches for \(Z\) are convergent Laurent germs with only fixed finite poles in the coordinates \(s=q^{-1/d}, w=q^{m/d}A^{-q/(ad)}\).
+
+For proximity at the actual arguments factor the \textbf{original} polynomial \(P\), including multiplicities. Its specialized leading coefficient is at least \(e^{-O(q)}\) as above. This yields distance \(O(e^{-cQ})\) to some root, possibly with \(c\) smaller by a fixed degree factor. Fix a root branch along a further subsequence. A nonzero Laurent germ with finite poles on this trajectory is at least \(e^{-O(q)}\) in magnitude: its first \(w\)-coefficient has finite meromorphic order in \(s\), and the rest is smaller by one \(w\)-power times at most a fixed \(s\)-pole. Applied to the coefficientwise imaginary part, this proves that the selected branch is real, since \(Z\) is real. A negative \(w\)-power could not remain bounded, so none occurs. The \(w^0\)-coefficient must be bounded in \(s\), since the other terms vanish even with an \(s\)-pole; it is analytic at zero. Write the branch as \(g_0(s)+s^{-M} w G_1(s,w)\) for \(M\ge0\). The substitution \(w=s^M u\) makes it analytic, with \(u=q^{(m+M)/d}A^{-q/(ad)}\), and preserves algebraicity over the complex rational-function field. This proves (30) with its limit \(C\).
+
+\textbf{Shear comparisons.} For a given analytic profile as in (30), at resonance its bracket is \(JZ+\ell qT^a\). If \(K<\rho\), use \(T=h^{D/a}w^N\) as in \S\,9. Then \(u\) becomes \(h^{D(\rho-K)}w^{Na\rho}\), so the edge reduces to the polynomial with bracket \(JC+\ell w^{Na}\). Its strict highest-\(w\)-degree test proves independence by Lemma 9; no sign or \(Q-CA^q=O(q)\) hypothesis is needed.
+
+If \(K>\rho\), use \(T=h^{DK/(a\rho)}w^N\) with cleared integral powers. Now \(u=w^{Na\rho}\) and \(qT^a\) vanishes at \(h=0\). If \(B(w)=J\Psi(0,w^{Na\rho})\) is nonconstant, the edge is, after factoring monomials and the unit \(B^{r_0}\), a fixed polynomial \(H(B(w)^b z^a)\): edge pairs differ by \((\Delta\ell,\Delta r)=(a m,b m)\). A nonzero root common to its reciprocal conjugate for real small \(w\) would give \(B(w)^{2b}=\xi\overline{\xi'}\) for roots \(\xi,\xi'\) of the fixed polynomial. The right side ranges over a finite set; a nonconstant real analytic germ cannot take only those values on an interval. Therefore the two germ-field polynomials have no common nonzero root, and Lemma 9 applies. For \(K>\rho\) with constant \(B\) this argument does not suffice.
+
+\textbf{A formal obstruction at equal shear.} With period \(2\), \(J=1,L=0\), set \(c_1=1\) on the odd indices only and \(c_2=-1\) on the even indices only. At \(X=t,\ v=Z/t,\ u=qt\) the normalized ray becomes
+\begin{equation*}
+ \sum_{j\ge0}\big[(Z+(2j+1)u)-(Z+(2j+2)u)^2\big]t^{2j}.
+ \tag{31}
+\end{equation*}
+It is rational and analytic near \((t,u,Z)=(0,0,1)\). The restriction \(Z+u-(Z+2u)^2\) has a simple root \(Z=1\) at \(u=0\). Thus there is a real algebraic analytic root \(Z(t,u)\). Its expansion starts \(1-3u-u^2+O(u^3+t^2)\). With \(t=2^{-q}, u=q2^{-q}\), the substitution \(t=s u\) gives a formal trajectory of the type \(K=\rho=1\), but
+\[
+ Q=2^q-3q-q^2 2^{-q}+o(q^2 2^{-q}),
+\]
+strictly between adjacent integers for large \(q\). It illustrates why the abstract analytic equations alone do not settle the equal shear. It neither arises from a proven true-gradient relation nor gives a continued-fraction counterexample.
+
+\textbf{Further exclusions from (30).} On one common ramified and sheared lattice, two analytic Laurent germs exponentially close in \(Q\), or even superexponentially close in \(q\), must coincide: their first unmatched exponential scale has a nonzero meromorphic coefficient of power-scale magnitude. One can use \(s=q^{-1/D}\), \(u=q^M A^{-q/L_0}\) with sufficiently large common shear and ramification so that the old coordinates are monomials in \(s,u\) with nonnegative powers. This yields the following scoped examples.
+\begin{itemize}
+\item For \(Q=2^q+q[\lambda+\sum_{j=1}^{q} j!2^{-jq}+O(2^{-q^2})]\), the tail after any fixed order \(n\) is genuinely \(O((n+1)!2^{-(n+1)q})\): the remaining successive term ratios are at most \(q2^{-q}\). Matching successively forces the factorial coefficients along a linear lattice diagonal, impossible for a convergent bidisc germ whose Taylor coefficients grow at most geometrically in the indices.
+\item A locally finite sequence of achieved increasing exponential rates with nonzero power-scale coefficients (or coefficients of logarithmic size \(o(q)\)) and strict residual separation at each fixed order must lie in the fixed rational rate lattice. Unbounded reduced denominators in the rates relative to \(\log A\) are therefore excluded under these remainder conditions. Formal labels with no such asymptotic separation are not covered.
+\item If \(E/q=\lambda+\exp(q^2 2^{-q})-1\) up to a superexponential error and \(A=2,C=1\), this expression is analytic after a common shear and ramification. Uniqueness would make its germ algebraic over the two-variable rational-function field by (30), after the single monomial normalization between \(E/q\) and \(Z-C\). Specializing the slow variable to a sufficiently small generic nonzero constant would make \(\exp(cu^j)\) algebraic over \(\mathbb C(u)\) for some \(c\ne0,\ j\ge1\). An entire algebraic function has polynomial growth outside a disk by the polynomial root bound, and hence is a polynomial, which this exponential is not.
+
+\end{itemize}
+These are trajectory tests, not assertions that the displayed numerical sequences are actual adjacent denominators. For the remaining arithmetic restrictions we next use that they really are integers.
+
+\section*{11. Integer truncation and nonreciprocal trace tails}
+\addcontentsline{toc}{section}{11. Integer truncation and nonreciprocal trace tails}
+
+Consider actual adjacent denominators with the equal-shear profile
+\begin{equation*}
+ Q/A^q=\Psi(s,u)+\epsilon_q,\qquad
+ s=q^{-1/d},\quad u=q^\rho A^{-\rho q},\quad
+ \Psi(0,0)=C>0,\qquad \rho\in\mathbb Q_{>0}.
+ \tag{32}
+\end{equation*}
+The germ \(\Psi\) is real and jointly convergent. Write \(\psi_j(s)=[u^j]\Psi(s,u)\), set \(\alpha_j=A^{1-j\rho}\), \(c_j(q)=q^{j\rho}\psi_j(s)\), and call the finitely many nonzero modes with \(j\rho\le1\) \emph{early}. In each criterion below the arithmetic step proves the exact identity
+\begin{equation*}
+ Q=\sum_{j\rho\le1}c_j(q)\alpha_j^q
+ \tag{33}
+\end{equation*}
+eventually along the subsequence. The early modes may grow; in particular \(Q-CA^q=O(q)\) is not assumed.
+
+\textbf{Theorem 14 (integer-power truncation and its analytic consequence).} Suppose \(A\) and \(B=A^\rho\) are integers greater than one, \(\epsilon_q\) is superexponentially small in \(q\), and both \(s\) and \(q^\rho\) are rational on the subsequence (for example, \(q\) are perfect powers of a fixed order clearing \(d\) and the denominator of \(\rho\)). For each early \(j\) assume \(\psi_j(s)\) is a rational function over \(\mathbb Q\) regular at zero, or more generally its values on the subsequence have rational denominators bounded by a fixed power of \(q\). Then (33) holds and the jets at arbitrary distinct nonzero complex algebraic points in the disk are independent.
+
+\textbf{Proof.} If \(\rho=m/n\) is reduced, \(B^n=A^m\). For each prime, the valuation of \(A/B^j\) equals \((1-j\rho)\) times the valuation of \(A\), so it is a nonnegative integer for every early \(j\). The rational \(q^\rho\) is an integer and the denominator of rational \(s\) is at most \(q\). A fixed rational function regular at zero has denominator at most a power of \(q\) at these inputs. Hence the rational sum in (33) has denominator \(q^{O(1)}\). Uniform Taylor convergence estimates the omitted analytic tail after multiplication by \(A^q\) by \(O(q^C e^{-\delta q})\) for some \(\delta>0\) because its first exponent has \(j\rho>1\); \(A^q\epsilon_q\) is still superexponentially small. The distance from an integer to a different fraction of that denominator is at least \(q^{-O(1)}\), so the equality is exact.
+
+For the analytic implication of (33), which will also be used below, take a resonant ray and scale \(T=h^{D/a}w^N\), \(qT^a=w^{Na}\) as in \S\,9. With the finite truncation the bracket at \(h=0\) on the first edge is
+\begin{equation*}
+ JC+J\sum_{0<j\rho<1}\psi_j(0)w^{Na j\rho}
+       +(\ell+J\lambda)w^{Na},\qquad
+ \lambda=\begin{cases}
+ \psi_{1/\rho}(0),&1/\rho\in\mathbb Z,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+ \tag{34}
+\end{equation*}
+(The absent modes have zero coefficient.) The degrees below \(Na\) do not affect the strict highest-degree test when \(\ell_{\max}+J\lambda\ne0\). If this vanishes, the reverse coefficient (22) is nonzero when evaluated at the \(Y\)-constant term of \(Q\), namely \(q\psi_{1/\rho}(s)\) if present and zero otherwise. Its highest \(q\)-power has nonzero limit multiplier \(\ell_--\ell_{\max}\) raised to the relevant order. All other \(Y\)-powers in \(Q\) are strictly positive rational powers; a fixed ramification clears them. The top-\(W\) test of Theorem 10 then proves the Laurent resultant nonzero because no lower \(W\)-term can contribute to its least possible exponent. The same scalar test works when \(D_X=0\). Evaluating the highest surviving exponent at growing \(Y\) contradicts (24). Thus the consequence of (33) needs convergence of the retained germs, not the rationality used to prove (33).
+
+\textbf{Theorem 15 (fixed-field exact truncation).} Let \(A>1\) be real algebraic and \(\epsilon_q=O(e^{-cQ})\) in (32) for some \(c>0\). Assume the nonzero early values \(c_j(q)\) lie in a single fixed number field and have logarithmic heights \(o(q)\).
+\begin{itemize}
+\item If the early bases are Galois-closed up to roots of unity (every conjugate of an early base is in some early torsion class), then (33) holds.
+\item More generally let \(m\) be the least absolute value among all early conjugate bases of modulus \(<1\), if any exist. Impose the same fixed-field and height hypothesis through \textbf{all} \(\alpha_j\ge m\), including equality. If there are no such small conjugates the early hypotheses suffice. Assume no automorphism \(\sigma\) of \(\overline{\mathbb Q}\) has \(\sigma(A)/A^{-1}\) a root of unity. Then (33) holds. The same conclusion follows when no active early and late index pair can satisfy \(j\rho=2-i\rho\) with \(i\rho<1<j\rho\).
+
+\end{itemize}
+In each case the analytic implication of (33) proves independence at arbitrary distinct nonzero complex algebraic points in the disk.
+
+\textbf{Proof.} The early bases are distinct positive reals at least one, with no torsion ratios; the base one, if present, is allowed. Nonzero analytic germs are nonzero at sufficiently small positive \(s\). The convergent discarded tail is exponentially small after multiplying back by \(A^q\); thus the early exponential sum is within \(\vartheta^q\) of an integer for some fixed \(0<\vartheta<1\) at all sufficiently late selected \(q\). Enlarge to one fixed finite normal field containing all the fixed bases and the required coefficient values. A sublinear function dominating the heights exists on the whole positive integer sequence by increasing it slightly on the selected \(q\)'s and taking, say, \(1+\sqrt q\) elsewhere. Apply \href{https://arxiv.org/pdf/1511.08525}{Kulkarni--Mavraki--Nguyen, Theorem 1.4 and Remark 1.5} with exponent \(q\). They imply that the early summands together with the \textbf{set of distinct extra conjugate values} sum to an integer, and that any conjugate in an early torsion class is already the identified early summand. All unrepresented conjugate bases have modulus \(<1\). Their coefficients have height \(o(q)\), and hence magnitude at most \(e^{o(q)}\) at all embeddings of the fixed field. The additional sum is exponentially small, so this trace integer equals \(Q\). A base one brings no extras, since its summand is fixed by every automorphism by part (iii). When early bases are Galois-closed up to torsion there are no extras at all, proving the first assertion. In particular it applies to positive rational early bases, which are then integers by part (ii).
+
+For the second assertion, compare the exact trace with the expansion of \(\Psi\) through the last index \(J_0\) with \(\alpha_{J_0}\ge m\). The residual magnitude is \(O(m^q e^{-\delta q})\) for some fixed \(\delta>0\), because the first omitted base is strictly less than \(m\). The possible extra conjugates are a finite list of labels \(\sigma(c_i(q))\sigma(\alpha_i)^q\). Along any presumed infinite failure subsequence stabilize equality patterns, discard labels of original summands, and keep a single label per distinct extra value. Only \textbf{after} deduplication group retained values and analytic modes with torsion-related bases by summing their coefficients; root-of-unity factors can be absorbed after stabilizing \(q\) modulo their finite orders. All coefficients remain in a fixed field with heights \(o(q)\). If a grouped coefficient is nonzero infinitely often, stabilize a nonempty support. Its magnitude is \(e^{-o(q)}\) or larger; every retained base has modulus at least \(m\). Consequently the residual bound violates the relative power-sum estimate (8), with \(q\) in place of \(Q\). Thus every group vanishes eventually.
+
+It remains to verify that no group could cancel an extra conjugate against a late positive analytic mode. In the multiplicative group of nonzero algebraic numbers modulo roots of unity, rational powers are unique because the group is torsion-free and divisible. If an early conjugate of \(A^v\), \(v=1-i\rho>0\), has the torsion class of a late \(A^{-u}\), \(u=j\rho-1>0\), then \(\sigma([A])=[A]^{-u/v}\). Iterating and using the finite orbit of \(A\), some positive integer power of \(-u/v\) equals \(1\); hence \(u/v=1\). Thus mixing requires reciprocal conjugacy up to torsion, and can happen only when \(j\rho=2-i\rho\). Under either nonmixing hypothesis, extra-trace classes cancel separately, so the exact trace integer equals just the early sum (33). No conclusion for arbitrary reciprocal spectra or coefficients in moving fields follows. The \(\mathbb C(s,u)\)-algebraicity in Proposition 13 does not imply the fixed-field requirement.
+
+\section*{12. Exact reciprocal profiles with arbitrary complex phases}
+\addcontentsline{toc}{section}{12. Exact reciprocal profiles with arbitrary complex phases}
+
+\textbf{Theorem 16 (sign-free reciprocal profile).} Suppose there is a subsequence of actual adjacent convergent denominators \(q,Q\) with
+\begin{equation*}
+ Q=c(s)A^q+q\lambda(s)+c_-(s)A^{-q}+\eta_q,\qquad
+ s=q^{-1/d},\quad d\in\mathbb Z_{>0},\quad A>1\text{ real algebraic},
+ \tag{35}
+\end{equation*}
+where \(c,\lambda,c_-\) are real convergent analytic germs, \(c(0)>0\), and the absolute error \(\eta_q\) is zero or superexponentially small in \(q\). Then all values \(D^rF_\theta(\alpha)\), \(r\ge0\), at any distinct nonzero algebraic points \(\alpha\) strictly inside the complex unit disk form an algebraically independent family. There is no sign restriction on \(\lambda(0)\) and no torsion restriction on evaluation phases. This is an exact single growing and single reciprocal mode, plus the indicated slow term; it is not a criterion for an unrestricted reciprocal-conjugate trace.
+
+\textbf{Proof.} Under a putative relation, apply Lemmas 4--5 and consider resonance (25); if the selected ray is nonresonant the comparison in \S\,7 suffices. Write \(C=c(0)\), \(\lambda_0=\lambda(0)\). For the normalized first edge with \(T=A^{-q/a}\) and \(w=q^{1/a}T\), the bracket in (35) is
+\[
+ Jc(s)+(J\lambda(s)+\ell)qT^a+Jc_-(s)T^{2a}.
+\]
+In the specialization of \S\,9 its value is \(JC+(J\lambda_0+\ell)w^a\). A single edge term has nonzero limiting modulus on the unit circle; no assumption on a preceding support index is needed in this case. For a multi-term edge with \(J\lambda_0+\ell_{\max}\ne0\), the strict highest-degree test and Lemma 9 close the case. Thus it remains to treat the multi-term exceptional edge \(\ell_*=\ell_{\max}\), \(J\lambda_0=-\ell_*\). It has an earlier supported position \(\ell_1<\ell_*\), with \(L<\ell_1\).
+
+We give a fixed-\(Y\) proof that the reciprocal resultant is not identically zero after the substitution
+\begin{equation*}
+ q=s^{-d},\qquad v=s^{-d}\lambda(s)+c(s)Y^a+c_-(s)Y^{-a},
+ \qquad W=Y^{-2b}.
+ \tag{36}
+\end{equation*}
+Its coefficients after this substitution are meromorphic germs in \(s\), Laurent polynomial in \(Y\). Fix \textbf{any} real \(Y>0\) for now. We claim that all possible nonzero leading constants for shrinking, growing, and bounded nonzero roots belong to fixed finite sets independent of this chosen \(Y\).
+
+\begin{enumerate}
+\item \textbf{At zero.} For \(\ell\ne\ell_*\), \(Jv+\ell q=(\ell-\ell_*)q+o(q)\). If \(r(\ell)\) is the highest nonzero order in the combined coefficient at \(\ell\), the coefficient has \(s\)-order \(-d r(\ell)\) and nonzero leading constant independent of \(Y\). At \(\ell_*\), if \(q(\lambda(s)-\lambda_0)\) has a pole, it dominates the two bounded \(Y\)-terms, giving the same independence of \(Y\) for the leading order and coefficient. Otherwise the \(\ell_*\) coefficient has order \(\ge0\) or vanishes. For a root \(X\sim \xi s^\nu\) with \(\nu>0,\ \xi\ne0\), that bounded coefficient cannot occur on the initial face: its order is at least \(\nu\ell_*\), strictly larger than \(-d r(\ell_1)+\nu\ell_1\le\nu\ell_1\) from the earlier noncritical position. Combined coefficients, not raw Fourier terms, are used here.
+
+\end{enumerate}
+   Only a finite forward window can determine this leading face. Choose a supported noncritical position of order \(R\), possible by periodicity. Call it \(\ell_0\). All coefficients beyond it have order at least \(-dR\). For \(X\asymp s^\nu\) the entire omitted tail is bounded by a constant times \(s^{-dR}|X|^{\ell_0+1}\): its coefficients have at most \(s^{-dR}\) times a fixed polynomial growth in \(\ell\) for this fixed \(Y\). Thus the earlier term \(s^{-dR}X^{\ell_0}\) is strictly lower. Competing terms from the finite window that can be minimal have \(Y\)-independent orders and leading coefficients. A root forces two distinct positions to tie at the least order, which permits only finitely many slopes \(\nu\). The nonzero leading constants \(\xi\) are roots of the corresponding nonzero initial polynomials, also a finite list independent of \(Y\). The denominator-clearing factor is a unit near zero for this purpose.
+
+\begin{enumerate}
+\item \textbf{At infinity.} Work in \(1/X\) and use the exact reverse series of Lemma 5; multiplication by the clearing factor is only a monomial times a unit at infinity. Every backward position \(\ell\le L<\ell_*\) is noncritical. Choose the latest supported backward index of order \(R\) and apply the same window argument with exponent \(-\ell\) in \(1/X\). The pole-orders in \(s\), the competing finite initial polynomials, and the finite possible nonzero leading constants for \(1/X\) are again independent of \(Y\). Taking inverses gives the assertion for growing roots of \(X\).
+
+\item \textbf{At bounded nonzero limits.} For fixed \(Y\), \(F(q,v,X)/q^R\) tends coefficientwise to
+\end{enumerate}
+\begin{equation*}
+ (1-X^M)^{R+1}
+       \sum_{\ell>L}c_R(\ell)(\ell-\ell_*)^R X^\ell.
+ \tag{37}
+\end{equation*}
+This is the polynomial obtained by substituting \(v/q\to-\ell_*/J\) in the finite numerator, and is nonzero because the periodic order-\(R\) coefficients supply infinitely many supported positions and at most one is lost. Thus a bounded nonzero limit must lie among its finitely many nonzero roots, independently of \(Y\).
+
+After stripping \(X^{\ell_+}\), \(G\) has nonzero constant term at fixed \(Y\) as a germ in \(s\): \(\ell_+\le\ell_1<\ell_*\). Its degree does not drop as a germ, because its top coefficient is at the noncritical backward index \(\ell_-\le L\). Thus the reciprocal polynomial of (23) has the actual degree and no forced zero root. The degree-zero case is already nonzero after (36) by the noncritical coefficient calculation. Otherwise convergent one-variable Newton--Puiseux, separately at each fixed positive \(Y\), parametrizes its roots and those of \(G\) by finitely many meromorphic Puiseux branches. No expansion uniform in \(Y\) is used.
+
+If the substituted resultant vanished identically as a Laurent expression in \(Y\), then for every fixed positive \(Y\) the two inputs would have a common nonzero root in the Puiseux field. This means that two nonzero roots of \(G\) satisfy
+\[
+ X_1\overline{X_2}=Y^{-2b},
+\]
+where the conjugate is on coefficients, on the positive real \(s\) branch. Their leading exponents in \(s\) must sum to zero, and the product of their leading constants must equal \(Y^{-2b}\). By the three cases above the products lie in a fixed finite set independent of \(Y\). But \(Y^{-2b}\) ranges over all positive reals. This contradiction proves nonvanishing after (36), without any assumption on the numerical phase of \(\beta^q\).
+
+Now restore the actual path: \(Y=A^{q/a}\) grows exponentially while \(s=q^{-1/d}\) decays polynomially. The largest Laurent power with a nonzero meromorphic \(s\)-coefficient dominates and gives a lower bound \(e^{-O(q)}\). At \(X=\beta^q\) one has \(W/X=\overline X\) exactly. The upper bound from the Sylvester identity and (21)--(24) is \(e^{-cQ+O(q)}\), or superexponentially small in \(q\) with the allowed \(\eta_q\), by polynomial perturbation of the fixed-degree expressions. This is the final contradiction.
+
+\textbf{A simpler torsion-phase check.} If the needed ray has a positive representative (all phases on it can be absorbed into the fixed Fourier twists), \(X=Y^{-b}\) can itself be substituted before using a reciprocal resultant. For formal independent \(Y\), \(v/q\) in (36) specializes at \(s=0\) to \(\lambda_0\). In \(F/q^R\), the resulting nonzero polynomial is (37) with \(\ell-\ell_*\) replaced by \(\ell+J\lambda_0\); substitution \(X=Y^{-b}\) is injective on that polynomial. Laurent dominance proves the assertion on such a ray. This argument alone cannot drop a moving non-torsion complex phase, which is why the fixed-\(Y\) proof is needed.
+
+\textbf{Corollary 17 (genuine Lucas denominators, including negative intercept).} Let \(A=(1+\sqrt5)/2\), \(A'=(1-\sqrt5)/2\), and \(L_n=A^n+(A')^n\). For every integer \(k\ge0\) there exists an irrational \(\theta\in(0,1)\) with infinitely many true adjacent convergent denominators \(q,Q\) such that \(q\) is even and
+\begin{equation*}
+ Q=L_q-kq=A^q-kq+A^{-q}.
+ \tag{38}
+\end{equation*}
+One may start the construction in any open continued-fraction cylinder. For each resulting slope, the jets at arbitrary distinct nonzero algebraic points in the complex disk are jointly algebraically independent.
+
+\textbf{Proof.} Write \(q=2^\nu5^j\) with \(j\ge1,\ \nu\ge2\). The Lucas sequence has period-three parity, so \(L_{5^j}\) is odd. The identity \(L_{2n}=L_n^2-2(-1)^n\) at the first doubling gives an odd \(L_{2\cdot 5^j}\equiv-1\bmod 2\). At each later doubling, \(L_n\equiv-1\bmod 2^h\) implies \(L_n^2-2\equiv-1\bmod 2^{h+1}\). This yields \(L_q\equiv-1\bmod 2^\nu\). Modulo \(5^j\) the binomial expression is \(2^{1-q}\sum_{\ell\ge0}\binom q{2\ell}5^\ell\). For \(\ell\ge1\), \(v_5(\binom q{2\ell})\ge j-v_5(\ell)\) by the elementary identity \(\binom qt=q\binom{q-1}{t-1}/t\); those terms vanish modulo \(5^j\). The order of \(2\bmod 5^j\) is \(4\cdot5^{j-1}\) (lift the order \(4\) using \(v_5(2^4-1)=1\)), so \(L_q\equiv2\bmod5^j\). The residues of \(Q=L_q-kq\) are unchanged. In particular \(Q\) is coprime to \(q\).
+
+A lower convergent \(p/q\) must have \(pQ\equiv-1\bmod q\). The unique residue \(p\in(0,q)\) has
+\begin{equation*}
+ p=1+2^\nu b,\qquad b\equiv-3\cdot2^{-\nu-1}\pmod{5^j},\quad 0<b<5^j.
+ \tag{39}
+\end{equation*}
+In an old open cylinder choose a compact interior subinterval, and choose \(j,b\) a unit residue with \(b/5^j\) in its interior, possible because these reduced rational mesh points are dense as \(j\) increases. The full order of 2 modulo \(5^j\) supplies arbitrarily large \(\nu\) in the congruence class (39). Then \(p/q=b/5^j+1/q\) lies a positive distance from the old cylinder ends. Use the finite continued fraction with an even number of positive digits after the initial zero for \(p/q\), which makes it a lower convergent. A strictly interior rational with sufficiently large denominator has both finite representations sharing the old prefix; neither terminal ambiguity occurs at an endpoint of this interior interval. Its predecessor denominator \(s_0\in(0,q)\) satisfies \(ps_0\equiv-1\bmod q\), so \(s_0\) is the positive residue of \(Q\bmod q\). Append digit \((Q-s_0)/q\), a positive integer for sufficiently large \(\nu\). This gives successor denominator exactly \(Q\). All continuations of the appended prefix lie within \(1/(qQ)\) of \(p/q\); hence the new cylinder closure is inside the old one for large \(\nu\). Repeat with increasing denominators. The single infinite sequence of compatible prefixes defines an irrational slope and preserves every chosen adjacent pair. Since \(q\) is even, \((A')^q=A^{-q}\), and (35) applies with \(c=c_-=1,\lambda=-k\) and zero error.
+
+\textbf{Trace interpretation and a restriction on primes.} In a real quadratic field with fundamental positive unit \(A\), any positive rational power \(A^r\) in that field with \(0\le r\le1\) is a unit: both it and its inverse satisfy monic equations over the ring of integers. The positive unit lattice then gives \(r=0\) or \(1\). If all active early bases and the coefficient of \(A^q\) lie in that quadratic field under the fixed-field hypotheses of Theorem 15, the pseudo-Pisot integer is exactly the growing term, its distinct small conjugate, and a rational base-one term if present. After parity stabilization this fits (35) when the three coefficient germs have the stated analyticity. This does not imply such a form for general trace spectra.
+
+By contrast, fix \(c\) in the quadratic field and suppose \(Q=\operatorname{Tr}(cA^q)+\lambda_q q\) with rational \(\lambda_q\) of uniformly bounded denominators, and \(q\) unramified prime. A fixed integer \(D\) clears \(c\) and those denominators. Frobenius modulo \(q\) gives \(DQ\) congruent to one of the fixed trace residues \(\operatorname{Tr}(DcA)\), \(\operatorname{Tr}(DcA')\) (according to splitting). A zero residue contradicts coprimality for large \(q\); a nonzero fixed residue \(T_0\) forces \(pT_0\equiv\pm D\bmod q\) for a true adjacent numerator. Thus \(p/q\) is within \(O(1/q)\) of finitely many rationals, which cannot converge to one fixed irrational along infinitely many such primes. This special obstruction is compatible with the composite denominators of (38).
+
+\subsection*{12.1. Dyadic and plus-one realizations of other critical branches}
+
+The exact conditions in \S\,\S\,8--9 are not merely hypothetical integer formulas. The following elementary construction also shows why integrality alone does not make an exponentially tracked analytic germ an exact one.
+
+\textbf{Dyadic inverse windows.} Given any two open intervals \(I,J_0\) in \((0,1)\), there are arbitrarily large powers \(q=2^{2h}\), odd integers \(p\in(0,q)\), and \(s_0\in(0,q)\) with
+\begin{equation*}
+ p/q\in I,\quad s_0/q\in J_0,\quad ps_0\equiv-1\pmod q.
+ \tag{40}
+\end{equation*}
+To see this, choose compact interior target subintervals of positive lengths. Set \(M=2^h\) and choose a fixed odd \(c>0\) with \(c^2\) times the second target length greater than \(2\). Write \(p=c+Mt,\ s_0=u_0+Mv\) with \(0\le t,v<M\) and \(1\le u_0<M\) satisfying \(cu_0\equiv-1\bmod M\). For \(M>c\), the required inverse relation is exactly
+\begin{equation*}
+ c^2v-t\equiv -c(cu_0+1)/M\pmod M.
+ \tag{41}
+\end{equation*}
+As the integers \(v\) run through the target lattice window, unwrapped values of \(t\) form a progression of step \(c^2\) spanning \(>2M\) for sufficiently large \(M\). They cross a full translate of the first target window; its lattice length eventually exceeds \(c^2\), so a sampled value lies inside. The lower words \(c/M^2,u_0/M^2\) vanish in (40), and the interior margins absorb them. This proves (40) without an equidistribution assumption.
+
+If \(I\) is an interior subinterval of an old continued-fraction cylinder, choose the even finite representation of \(p/q\). Its actual predecessor denominator is \(s_0\), by (40) and uniqueness of the positive inverse residue. Append the positive integer \(2^q/q\) to obtain \(Q=2^q+s_0\); \(q\) divides \(2^q\) since \(q=2^{2h}\). This fixes a true adjacent pair, and the new cylinder is inside the old one for large \(q\), by the same \(1/(qQ)\) bound as for Lucas denominators.
+
+\begin{itemize}
+\item Cycling through a countable basis of target intervals \(J_0\) produces one irrational slope with all of \([0,1]\) as accumulation values of \((Q-2^q)/q=s_0/q\) on the selected subsequence. The finite-limit obstruction in Proposition 8 then proves independence.
+\item Alternatively nest a compact positive target interval for a real number \(\lambda\) while nesting the continued-fraction cylinders. At each step choose \(s_0/q\) in the compact interior of the previous target window. Choose the next closed interval so that \(\lambda-s_0/q\) is between \(\tfrac14 2^{-\sqrt2 q}\) and \(\tfrac13 2^{-\sqrt2 q}\) throughout it; large \(q\) ensures the margin. The one limiting \(\lambda\) has \(0<|s_0/q-\lambda|=2^{-\sqrt2 q+O(1)}\), giving a genuine nonexact example for Proposition 12. In particular this is not an example of dependence. Rationality of \(\lambda\) would contradict the elementary spacing of distinct fractions at denominator \(q\).
+\item The same two nestings realize finite or convergent infinite corrections. Replace the new target interval by one in which \(s_0/q-\lambda-H(2^{-q})\) lies between \(\tfrac14 2^{-q^2}\) and \(\tfrac12 2^{-q^2}\), for \(H(u)=u\) or \(H(u)=u/(1-u)\). These shifts tend to zero, so the windows can be made nested in the previous compact interior. The resulting irrational slopes meet Theorem 11 with respectively a finite correction or a jointly convergent correction and a nonzero superexponential residual.
+
+\end{itemize}
+\textbf{An exact plus-one regime.} There are also true adjacent pairs \(Q=2^q+1\) arbitrarily far along a single irrational slope. Use \(q=3^j2^\nu\), \(j,\nu\ge1\). The order of \(2\bmod 3^j\) is \(2\cdot3^{j-1}\) (lift the order modulo 3), which divides \(q\). Thus \(Q\equiv 2\bmod3^j,\ Q\equiv1\bmod2^\nu\). Solve \(pQ\equiv-1\bmod q\) by \(p=2^\nu t-1,\ t2^{\nu+1}\equiv1\bmod3^j\). Choose a unit \(t/3^j\) in a compact interior subinterval of the old cylinder. The full order of \(2\) gives arbitrarily large \(\nu\) in the required residue class. Then \(p/q\) is strictly inside, the even finite representation has predecessor residue \(s_0=Q\bmod q\) in \((0,q)\), and appending \((Q-s_0)/q\) gives the specified successor. The positive margin and increasing denominators permit iteration. In (27) this is \(A=2,\ C=1,\ d=1,\ \phi(s)=s\). None of the constructions asserts that a prescribed numerator and predecessor can be chosen independently.
+
+\section*{13. Boundary of the report and prior work}
+\addcontentsline{toc}{section}{13. Boundary of the report and prior work}
+
+The single scalar value has a much longer history than the joint derivative question. For an account of the Hecke, Mahler, and Loxton--van der Poorten results and additional scalar and Sturmian results, see \href{https://doi.org/10.4064/aa220323-18-1}{Bugeaud and Laurent}. \href{https://doi.org/10.1017/S144678870001209X}{Flicker, Theorem 1 and the discussion on pp. 174--175} already proves independence at order zero for distinct moduli when the partial quotients are unbounded. The real quadratic-slope single-point derivative result is covered by \href{https://doi.org/10.21099/tkbjm/1496162272}{Nishioka's corollary}, and \href{https://doi.org/10.1016/j.jnt.2019.09.010}{Tanuma, Corollary 1} gives the several-point derivative result for real quadratic slopes. The unbounded-denominator-ratio hypotheses here do not subsume the quadratic theory. \href{https://doi.org/10.1112/blms.70033}{Luca--Ouaknine--Worrell} prove transcendence of individual floor-polynomial values with arbitrary real intercept and irrational slope, a different scope from joint jet independence.
+
+\href{https://hexagonmath.org/pdf/2612.02722}{De Jesús, Hexagon 2612.02722v1} already proves the slow-growth positive real residue-class all-derivative theorem (Theorem 1) and a degree-zero residue-class result without that slow-growth condition (Theorem 2). The positive-real residue theorem also includes a true complex special case by Fourier synthesis. For distinct \(\alpha=x\zeta\) at a fixed \(x>0\) algebraic, with \(\zeta^e=1\), each \(D^rF_\theta(x\zeta)\) is a fixed linear combination of the \(e\) residue-class derivatives at \(x\). The matrix for any subset of the \(e\) distinct \(\zeta\)'s has full row rank by Vandermonde, so the independent residue values give jointly independent Fourier sums within the scope of the prior theorem. In particular neither negative points nor these torsion angular twists in that slow-growth regime are claimed as new here. The signed expansion, progression decomposition, and unimodular isolation are also acknowledged inputs from that work. Its later theorems include further arithmetic independence results; this comparison is not an exhaustive priority review. The moving-height noncancellation and pseudo-Pisot estimates used here are due to Kulkarni, Mavraki, and Nguyen rather than new instances of the Subspace Theorem.
+
+The report's distinctions of scope are the unsplit complex jet family, its noncritical and selected critical subsequences, the scalar reduction using the exact algebraic-gradient deletion before fixing gradients, and the reciprocal argument preserving an unrestricted complex phase in the precise class (35). We make no historical priority assertion. Neither general reciprocal-conjugate traces nor all critical equal-shear analytic profiles are settled. We do not assert an all-slopes result, an arbitrary-intercept or higher-floor-power theorem, or convergence of the irrational floor power series at \(p\)-adic unit evaluation points. The separate conditional baseline transfer in \S\,6.2 does not change those limits.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{itemize}
+\item Yann Bugeaud and Michel Laurent. \emph{Transcendence and continued fraction expansion of values of Hecke--Mahler series}. \textbf{Acta Arithmetica} 209 (2023), 59--90. \href{https://doi.org/10.4064/aa220323-18-1}{DOI}.
+\item Elias De Jesús. \emph{Algebraic Independence of Hecke--Mahler Series and Their Derivatives at Positive Algebraic Points}. Preprint, December 2026. \href{https://hexagonmath.org/pdf/2612.02722}{Hexagon 2612.02722v1}, indexed as \href{https://aixiv.online/abs/2612.05832}{aiXiv 2612.05832}. These identifiers are not arXiv identifiers.
+\item Yuval Z. Flicker. \emph{Algebraic independence by a method of Mahler}. \textbf{Journal of the Australian Mathematical Society, Series A} 27 (1979), 173--188. \href{https://doi.org/10.1017/S144678870001209X}{DOI}.
+\item Avinash Kulkarni, Niki Myrto Mavraki, and Khoa D. Nguyen. \emph{Algebraic approximations to linear combinations of powers: an extension of results by Mahler and Corvaja-Zannier}. \textbf{Transactions of the American Mathematical Society} 371 (2019), 3787--3804. \href{https://arxiv.org/abs/1511.08525}{arXiv:1511.08525}.
+\item Florian Luca, Jo\"{e}l Ouaknine, and James Worrell. \emph{Transcendence of Hecke--Mahler series}. \textbf{Bulletin of the London Mathematical Society} (2025). \href{https://doi.org/10.1112/blms.70033}{DOI}.
+\item Kumiko Nishioka. \emph{Note on a paper by Mahler}. \textbf{Tsukuba Journal of Mathematics} 17 (1993), 455--459. \href{https://doi.org/10.21099/tkbjm/1496162272}{DOI}.
+\item Adam Parusi\'{n}ski and Guillaume Rond. \emph{The Abhyankar--Jung Theorem}. \textbf{Journal of Algebra} 365 (2012), 29--41. \href{https://doi.org/10.1016/j.jalgebra.2012.05.003}{DOI}.
+\item Yusuke Tanuma. \emph{Algebraic independence of the values of certain series and their derivatives involving the Hecke--Mahler series}. \textbf{Journal of Number Theory} 210 (2020), 231--248. \href{https://doi.org/10.1016/j.jnt.2019.09.010}{DOI}.
+\end{itemize}
+\end{document}
